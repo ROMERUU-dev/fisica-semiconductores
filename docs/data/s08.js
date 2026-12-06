@@ -77,7 +77,7 @@
         titulo: 'Conceptos de difusión',
         tarjetas: [
           { frente: '¿Qué es la difusión?', reverso: R`El flujo neto de portadores de mayor a menor concentración por su movimiento térmico al azar. No necesita campo eléctrico.` },
-          { frente: 'Corrientes de difusión (con signo)', reverso: R`Jn = +qDn·dn/dx y Jp = −qDp·dp/dx. Los dos portadores se difunden igual, pero sus corrientes van en sentidos opuestos.` },
+          { frente: 'Corrientes de difusión (con signo)', reverso: R`Jn = +qDn·dn/dx y Jp = −qDp·dp/dx. Los dos portadores se difunden en el mismo sentido, pero sus corrientes van en sentidos opuestos.` },
           { frente: 'Relación de Einstein', reverso: R`D/µ = kT/q ≈ 0.0259 V a 300 K. Vale para electrones y huecos.` },
           { frente: '¿Por qué un dopaje no uniforme crea un campo?', reverso: R`Los portadores se difunden hacia donde hay menos dopaje y dejan iones descubiertos. Aparece un campo cuya deriva cancela la difusión: J = 0 y EF plano; se inclinan las bandas.` },
           { frente: 'Ecuación de continuidad', reverso: R`∂δp/∂t = −(1/q)·∂Jp/∂x − δp/τp: lo que entra menos lo que sale, menos lo que se recombina.` },

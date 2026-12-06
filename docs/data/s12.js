@@ -119,7 +119,7 @@ FIG_SCHOTTKY
           { a: 'Capacitancia de unión', b: 'Carga de iones en W; domina en inversa' },
           { a: 'Capacitancia de difusión', b: 'Carga de minoritarios almacenada; domina en directa' },
           { a: 'Diodo Schottky', b: 'Conduce con mayoritarios; conmuta rápido' },
-          { a: 'Contacto óhmico práctico', b: 'Capa n⁺ o p⁺ tan delgada que se tunela' },
+          { a: 'Contacto óhmico práctico', b: 'Dopaje n⁺ o p⁺: barrera tan delgada que se tunela' },
           { a: 'Heterounión', b: 'Escalones ΔEc y ΔEv entre dos semiconductores' }
         ]
       },

@@ -34,6 +34,7 @@ body {
 }
 a { color: var(--azul); }
 button { font: inherit; color: inherit; }
+button, .btn, a, label, .flip { touch-action: manipulation; }
 img, svg { max-width: 100%; }
 
 /* ---------- Estructura ---------- */

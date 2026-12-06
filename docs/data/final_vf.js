@@ -140,8 +140,8 @@
         explicacion: R`Verdadero: Δσ = q·gop(τnµn + τpµp); con más vida se acumulan más portadores en exceso.` },
 
       // ───────── s08 · Difusión ─────────
-      { tipo: 'vf', tema: 's08', texto: R`Electrones y huecos se difunden en el mismo sentido, pero sus corrientes de difusión van en sentidos opuestos.`, respuesta: true,
-        explicacion: R`Verdadero: los dos van hacia menor concentración; como sus cargas son opuestas, sus corrientes tienen signo opuesto.` },
+      { tipo: 'vf', tema: 's08', texto: R`Si las concentraciones de electrones y de huecos disminuyen ambas hacia +x, los dos se difunden en el mismo sentido, pero sus corrientes de difusión van en sentidos opuestos.`, respuesta: true,
+        explicacion: R`Verdadero: los dos van hacia menor concentración (+x); como sus cargas son opuestas, sus corrientes tienen signo opuesto. Ojo: si los gradientes son opuestos (como en una unión p-n, huecos p→n y electrones n→p) se difunden en sentidos contrarios y sus corrientes van en el <b>mismo</b> sentido.` },
       { tipo: 'vf', tema: 's08', texto: R`Para que exista corriente de difusión hace falta un campo eléctrico aplicado.`, respuesta: false,
         explicacion: R`Falso: basta un gradiente de concentración; la difusión viene del movimiento térmico al azar.` },
       { tipo: 'vf', tema: 's08', texto: R`Por la relación de Einstein, a 300 K el coeficiente de difusión es numéricamente unas 40 veces mayor que la movilidad.`, respuesta: false,

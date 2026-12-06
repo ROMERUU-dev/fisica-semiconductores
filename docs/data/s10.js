@@ -84,7 +84,7 @@ FIG_CARGA
 
 <h3>5. La unión de un solo lado (p⁺n o n⁺p)</h3>
 <p>Casi todos los diodos reales tienen un lado mucho más dopado que el otro. Si Na ≫ Nd, el término 1/Na no pesa y W ≈ [2εV0/(qNd)]^½. Para descubrir la misma carga hay que avanzar mucho en el lado ligero y casi nada en el pesado: <mark>la región de agotamiento se mete casi toda en el lado menos dopado</mark>.</p>
-<div class="clave"><b>Idea clave.</b> El lado menos dopado manda. Decide W, el campo, V0 (casi) y, como verás en las siguientes secciones, también la corriente y la capacitancia del diodo.</div>
+<div class="clave"><b>Idea clave.</b> El lado menos dopado manda. Decide W, el campo y, como verás en las siguientes secciones, también la corriente y la capacitancia del diodo.</div>
 <div class="ejemplo"><b>Ejemplo 5-2.</b> La unión del Ejemplo 5-1 con sección circular de 10 µm de diámetro: A = π(5×10⁻⁴ cm)² = 7.85×10⁻⁷ cm². W = 0.457 µm; xn0 = 0.455 µm y xp0 = 2.3×10⁻³ µm. Carga: Q₊ = qA·xn0·Nd ≈ 2.85×10⁻¹⁴ C. Campo: ℰ0 = −3.48×10⁴ V/cm. Comprobación: ½(3.48×10⁴)(0.457×10⁻⁴) ≈ 0.796 V.</div>
 <p>El caso extremo de la guía del profe (Na = 5×10¹⁰, casi intrínseco, y Nd = 10¹⁷ cm⁻³) da V0 = 0.438 V, W ≈ 107 µm (casi todo en el lado p), xn0 ≈ 5.3×10⁻⁹ cm y un campo de apenas −82 V/cm. Ojo: ahí xn0 sale en <b>fracciones de nanómetro</b>, no en micrómetros.</p>
 <div class="trampa"><b>Trampa de examen.</b> Unidades. Todo va en centímetros: 1 µm = 10⁻⁴ cm, 1 Å = 10⁻⁸ cm, y un "radio de 2.5 µm" es 2.5×10⁻⁴ cm. Si el problema da el <i>diámetro</i>, divide entre dos antes de calcular el área. El error más común es meter µm en una fórmula con ε en F/cm.</div>
@@ -116,7 +116,7 @@ FIG_CARGA
         titulo: 'Definiciones que pregunta el profe',
         tarjetas: [
           { frente: '¿Qué es la región de transición?', reverso: R`La franja de ancho W = xp0 + xn0 alrededor de la unión donde casi no hay portadores móviles y solo quedan iones de dopante (Na⁻ del lado p, Nd⁺ del lado n). Ahí hay carga neta y campo eléctrico. También se llama región de agotamiento o de carga espacial.` },
-          { frente: '¿Qué es el potencial de contacto V0?', reverso: R`La diferencia de potencial que se forma en equilibrio entre las regiones neutras n y p, la barrera que deben remontar los mayoritarios para difundirse: \(V_0 = \frac{kT}{q}\ln\frac{N_aN_d}{n_i^2}\). En Si vale entre 0.6 y 0.9 V.` },
+          { frente: '¿Qué es el potencial de contacto V0?', reverso: R`La diferencia de potencial que se forma en equilibrio entre las regiones neutras n y p, la barrera que deben remontar los mayoritarios para difundirse: \(V_0 = \frac{kT}{q}\ln\frac{N_aN_d}{n_i^2}\). En Si suele valer entre 0.6 y 0.9 V.` },
           { frente: '¿Se puede medir V0 con un voltímetro?', reverso: R`No. Los potenciales de contacto entre las puntas metálicas y el semiconductor lo cancelan exactamente; la suma de potenciales en el circuito cerrado es cero en equilibrio.` },
           { frente: '¿En qué consiste la aproximación de agotamiento?', reverso: R`En suponer que dentro de −xp0 &lt; x &lt; xn0 no hay portadores móviles (solo iones, ρ = −qNa y +qNd) y que fuera el material es neutro, sin campo. Con eso el campo sale triangular y el potencial parabólico.` },
           { frente: '¿Dónde es máximo el campo eléctrico?', reverso: R`En la unión metalúrgica (x = 0): \(\mathcal{E}_0 = -\frac{q}{\varepsilon}N_d x_{n0}\). Vale cero en los bordes de la región de transición y apunta de n hacia p.` },

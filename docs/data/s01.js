@@ -48,7 +48,7 @@
 <div class="formula">\[ N_{V} = \frac{\text{átomos por celda}}{a^{3}} \qquad N_{S} = \frac{\text{átomos en el plano}}{\text{área del plano en la celda}} \]<p>Con a en cm (1 Å = 10⁻⁸ cm), N_V sale en cm⁻³ y N_S en cm⁻².</p></div>
 <div class="ejemplo"><b>Ejemplo.</b> Si, a = 5.43 Å, 8 átomos por celda: N_V = 8/(5.43×10⁻⁸ cm)³ = 5.0×10²² átomos/cm³. En el plano (100) de la celda hay 4 esquinas (¼ cada una) y 1 átomo en el centro de la cara: 2 átomos en un área a², así que N_S = 2/(5.43×10⁻⁸)² = 6.78×10¹⁴ cm⁻².</div>
 <p>Para una fcc las áreas son: plano (100) → a², plano (110) → √2·a², plano (111) → (√3/2)·a². En los tres casos la fcc tiene 2 átomos efectivos en el plano.</p>
-<div class="trampa"><b>Trampa de examen.</b> 1 Å = 10⁻⁸ cm, con exponente <b>negativo</b>. Si escribes 3×10⁸ cm el resultado sale absurdo (10⁻²⁴ átomos/cm³). Revisa siempre que una densidad de sólido quede del orden de 10²² a 10²³ cm⁻³.</div>
+<div class="trampa"><b>Trampa de examen.</b> 1 Å = 10⁻⁸ cm, con exponente <b>negativo</b>. Si escribes 3×10⁸ cm el resultado sale absurdo (~10⁻²⁵ átomos/cm³). Revisa siempre que una densidad de sólido quede del orden de 10²² a 10²³ cm⁻³.</div>
 
 <h3>6. Índices de Miller</h3>
 <p>Para nombrar un plano se usa la receta de tres pasos: <mark>se toman las intersecciones del plano con los ejes (en unidades de a), se sacan sus recíprocos y se multiplican por el número más chico que los deje enteros.</mark> Si el plano es paralelo a un eje, la intersección es ∞ y el índice es 0. Si corta en el lado negativo, se pone una barra encima: (1̄00). Si el plano pasa por el origen, se mueve el origen a otra esquina antes de empezar.</p>
@@ -62,12 +62,12 @@
 <tr><td>[hkl]</td><td>una dirección</td><td>[111], la diagonal del cubo</td></tr>
 <tr><td>⟨hkl⟩</td><td>familia de direcciones equivalentes</td><td>⟨100⟩ = los 6 sentidos de los ejes</td></tr>
 </table>
-<p>Una <b>dirección</b> [hkl] son las componentes del vector que la representa, reducidas a los enteros más chicos (de (1,0,½) a (0,1,1) el vector es (−1,1,½) → [2̄21]). <mark>En los cristales cúbicos, la dirección [hkl] es perpendicular al plano (hkl).</mark> Eso solo es cierto en redes cúbicas.</p>
+<p>Una <b>dirección</b> [hkl] son las componentes del vector que la representa, reducidas a los enteros más chicos (de (1,0,½) a (0,1,1) el vector es (−1,1,½) → [2̄21]). <mark>En los cristales cúbicos, la dirección [hkl] es perpendicular al plano (hkl).</mark> En redes no cúbicas no necesariamente se cumple.</p>
 <div class="formula">\[ d_{hkl} = \frac{a}{\sqrt{h^{2}+k^{2}+l^{2}}} \]<p>Distancia entre planos paralelos vecinos de la familia (hkl) en un cristal cúbico. En Si: d₁₀₀ = 5.43 Å, d₁₁₀ = 3.84 Å, d₁₁₁ = 3.14 Å. A índices más grandes, planos más juntos.</p></div>
 <p>Cuidado con dos errores comunes: el orden de los índices sigue x, y, z (intersecciones 2a, 4a, a dan (214), no (241)), y nunca se usan las intersecciones directo, sino sus recíprocos.</p>
 
 <h3>7. Defectos y cómo se "ven" los planos</h3>
-<p>Ningún cristal real es perfecto. Los defectos se ordenan por dimensión: <b>0D</b> o puntuales (vacancia, átomo intersticial, impureza sustitucional como un dopante); <b>1D</b> o lineales (dislocaciones); <b>2D</b> o planares (superficie, fronteras de grano, fallas de apilamiento); <b>3D</b> o volumétricos (precipitados, huecos). <mark>Una dislocación es un defecto lineal (1D), no puntual.</mark></p>
+<p>Ningún cristal real es perfecto. Los defectos se ordenan por dimensión: <b>0D</b> o puntuales (vacancia, átomo intersticial, impureza sustitucional como un dopante); <b>1D</b> o lineales (dislocaciones); <b>2D</b> o planares (superficie, fronteras de grano, fallas de apilamiento); <b>3D</b> o volumétricos (precipitados, cavidades). <mark>Una dislocación es un defecto lineal (1D), no puntual.</mark></p>
 <p>Los planos de un cristal se identifican con <b>difracción de rayos X</b>: los planos separados una distancia d reflejan con interferencia constructiva solo cuando se cumple la ley de Bragg, nλ = 2d·sen θ. Así se orienta un lingote antes de cortarlo en obleas.</p>
 `,
     actividades: [
@@ -82,7 +82,7 @@
           { frente: 'Describe la estructura de diamante', reverso: 'Red fcc con base de 2 átomos iguales en (0,0,0) y (¼,¼,¼)a: dos fcc interpenetradas. Cada átomo tiene 4 vecinos en tetraedro.' },
           { frente: 'Diamante contra zinc blenda', reverso: 'Misma geometría. En diamante las dos subredes son del mismo elemento (Si, Ge); en zinc blenda son de elementos distintos (Ga y As en GaAs).' },
           { frente: 'Diferencia entre (hkl), {hkl}, [hkl] y ⟨hkl⟩', reverso: 'Un plano, una familia de planos, una dirección, una familia de direcciones.' },
-          { frente: 'Defectos 0D, 1D, 2D y 3D', reverso: '0D: vacancia, intersticial, sustitucional. 1D: dislocaciones. 2D: superficie, fronteras de grano. 3D: precipitados, huecos.' },
+          { frente: 'Defectos 0D, 1D, 2D y 3D', reverso: '0D: vacancia, intersticial, sustitucional. 1D: dislocaciones. 2D: superficie, fronteras de grano. 3D: precipitados, cavidades.' },
           { frente: '¿Con qué técnica se identifican los planos cristalinos?', reverso: R`Difracción de rayos X, con la ley de Bragg \(n\lambda = 2d\sin\theta\).` }
         ]
       },
@@ -158,7 +158,7 @@
           explicacion: R`Verdadero: la intersección con z es ∞ y su recíproco es 0.` },
         { tipo: 'vf', texto: R`Los planos (100), (010) y (001) de un cristal cúbico pertenecen a la misma familia {100}.`, respuesta: true,
           explicacion: R`Verdadero: son equivalentes por simetría; las llaves { } indican la familia.` },
-        { tipo: 'vf', texto: R`En un cristal cúbico, los planos (111) vecinos están más juntos entre sí que los planos (100) vecinos.`, respuesta: true,
+        { tipo: 'vf', texto: R`En un cristal cúbico, según \(d = a/\sqrt{h^2+k^2+l^2}\), los planos (111) vecinos están más juntos entre sí que los planos (100) vecinos.`, respuesta: true,
           explicacion: R`Verdadero: d₁₁₁ = a/√3 ≈ 0.58a, menor que d₁₀₀ = a. A índices más grandes, planos más juntos.` },
         { tipo: 'vf', texto: R`El Si tiene unos 5×10²² átomos/cm³ porque su celda cúbica contiene 4 átomos.`, respuesta: false,
           explicacion: R`Falso: el número es correcto, pero la celda de diamante contiene 8 átomos; con 4 saldría 2.5×10²².` },
@@ -177,7 +177,7 @@
         { tipo: 'numerica', texto: R`Un material fcc tiene a = 3 Å. ¿Cuántos átomos por cm² hay en el plano (100)?`,
           respuesta: 2.22e15, tolerancia: 0.03, unidades: 'átomos/cm²',
           explicacion: R`2 átomos en a² = 9×10⁻¹⁶ cm²: 2/9×10⁻¹⁶ = 2.22×10¹⁵ cm⁻².` },
-        { tipo: 'numerica', texto: R`¿Cuál es la distancia entre planos (110) vecinos en el Si (a = 5.43 Å)? Responde en Å.`,
+        { tipo: 'numerica', texto: R`Con \(d = a/\sqrt{h^2+k^2+l^2}\), ¿cuál es la distancia entre planos (110) vecinos en el Si (a = 5.43 Å)? Responde en Å.`,
           respuesta: 3.84, tolerancia: 0.02, unidades: 'Å',
           explicacion: R`d = a/√(1+1+0) = 5.43/1.414 = 3.84 Å.` }
       ]
