@@ -35,19 +35,19 @@
 <g font-family="sans-serif" font-size="12" fill="#222">
 <line x1="40" y1="235" x2="200" y2="235" stroke="#999"/><text x="203" y="239">k</text>
 <line x1="120" y1="20" x2="120" y2="235" stroke="#bbb" stroke-dasharray="3 3"/>
-<path d="@@DIR_C@@" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
-<path d="@@DIR_V@@" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
+<path d="M50.0,31.5 L55.0,41.6 L60.0,51.0 L65.0,59.6 L70.0,67.5 L75.0,74.6 L80.0,81.0 L85.0,86.6 L90.0,91.5 L95.0,95.6 L100.0,99.0 L105.0,101.6 L110.0,103.5 L115.0,104.6 L120.0,105.0 L125.0,104.6 L130.0,103.5 L135.0,101.6 L140.0,99.0 L145.0,95.6 L150.0,91.5 L155.0,86.6 L160.0,81.0 L165.0,74.6 L170.0,67.5 L175.0,59.6 L180.0,51.0 L185.0,41.6 L190.0,31.5" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
+<path d="M50.0,223.8 L55.0,215.7 L60.0,208.2 L65.0,201.3 L70.0,195.0 L75.0,189.3 L80.0,184.2 L85.0,179.7 L90.0,175.8 L95.0,172.5 L100.0,169.8 L105.0,167.7 L110.0,166.2 L115.0,165.3 L120.0,165.0 L125.0,165.3 L130.0,166.2 L135.0,167.7 L140.0,169.8 L145.0,172.5 L150.0,175.8 L155.0,179.7 L160.0,184.2 L165.0,189.3 L170.0,195.0 L175.0,201.3 L180.0,208.2 L185.0,215.7 L190.0,223.8" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
 <line x1="120" y1="108" x2="120" y2="160" stroke="#c0392b" stroke-width="2" marker-end="url(#s04flecha)"/>
 <text x="126" y="138">fotón hν ≈ Eg</text>
-<text x="44" y="100">Ec</text><text x="44" y="182">Ev</text>
+<text x="108" y="122" text-anchor="end">Ec</text><text x="108" y="160" text-anchor="end">Ev</text>
 <text x="120" y="256" text-anchor="middle" font-weight="bold">Directa (GaAs)</text>
 <line x1="280" y1="235" x2="440" y2="235" stroke="#999"/><text x="443" y="239">k</text>
 <line x1="360" y1="20" x2="360" y2="235" stroke="#bbb" stroke-dasharray="3 3"/>
-<path d="@@IND_C@@" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
-<path d="@@IND_V@@" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
-<line x1="408" y1="118" x2="363" y2="161" stroke="#c0392b" stroke-width="2" marker-end="url(#s04flecha)"/>
-<text x="392" y="150">+ fonón</text>
-<text x="398" y="108">mínimo en k ≠ 0</text>
+<path d="M290,20 C305,55 335,85 360,85 C372,85 374,75 383,75 C395,75 400,117 415,117 C432,117 452,60 465,20" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
+<path d="M290.0,223.8 L295.0,215.7 L300.0,208.2 L305.0,201.3 L310.0,195.0 L315.0,189.3 L320.0,184.2 L325.0,179.7 L330.0,175.8 L335.0,172.5 L340.0,169.8 L345.0,167.7 L350.0,166.2 L355.0,165.3 L360.0,165.0 L365.0,165.3 L370.0,166.2 L375.0,167.7 L380.0,169.8 L385.0,172.5 L390.0,175.8 L395.0,179.7 L400.0,184.2 L405.0,189.3 L410.0,195.0 L415.0,201.3 L420.0,208.2 L425.0,215.7 L430.0,223.8" fill="none" stroke="#1f4e9c" stroke-width="2.2"/>
+<line x1="415" y1="121" x2="364" y2="160" stroke="#c0392b" stroke-width="2" marker-end="url(#s04flecha)"/>
+<text x="382" y="140" text-anchor="end">+ fonón</text>
+<text x="424" y="136">mínimo</text><text x="424" y="151">en k ≠ 0</text>
 <text x="360" y="256" text-anchor="middle" font-weight="bold">Indirecta (Si, Ge)</text>
 </g></svg>
 <figcaption>En la banda directa el electrón baja en vertical (mismo k) y emite un fotón. En la indirecta tiene que cambiar de k, y eso sólo lo aporta un fonón o un defecto.</figcaption></figure>`;
