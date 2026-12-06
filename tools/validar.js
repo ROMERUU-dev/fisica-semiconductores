@@ -3,9 +3,10 @@
 const fs = require('fs');
 const path = require('path');
 const dir = path.join(__dirname, '..', 'docs', 'data');
-const S = {}, F = {};
+const S = {}, F = {}, G = {};
 global.registrarSeccion = o => { S[o.id] = o; };
 global.registrarFinal = (k, o) => { F[k] = o; };
+global.registrarGuia = (id, o) => { G[id] = o; };
 let errores = 0;
 const err = (donde, msg) => { errores++; console.log('  ✗ ' + donde + ': ' + msg); };
 
@@ -19,6 +20,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) {
 function revisarPregunta(q, donde, final) {
   if (!q.texto) err(donde, 'pregunta sin texto');
   if (final && !q.tema) err(donde, 'sin tema');
+  if (q.figura && !(q.figura.planos && q.figura.planos.length)) err(donde, 'figura sin planos');
   switch (q.tipo) {
     case 'vf': if (typeof q.respuesta !== 'boolean') err(donde, 'vf sin respuesta booleana'); if (!q.explicacion) err(donde, 'vf sin explicación'); break;
     case 'opcion': if (!Array.isArray(q.opciones) || q.opciones.length < 2) err(donde, 'opcion sin opciones');
@@ -30,6 +32,14 @@ function revisarPregunta(q, donde, final) {
 }
 
 const IDS = ['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','s12'];
+function revisarActividad(a, d) {
+  if (a.tipo === 'calculo' && !(typeof a.respuesta === 'number' && isFinite(a.respuesta))) err(d, 'sin respuesta numérica');
+  if (a.tipo === 'relacionar') { const bs = a.pares.map(p => p.b); if (new Set(bs).size !== bs.length) err(d, 'b repetidos'); }
+  if (a.tipo === 'ordenar' && !(a.items && a.items.length > 1)) err(d, 'items');
+  if (a.tipo === 'tarjetas' && !(a.tarjetas && a.tarjetas.length)) err(d, 'sin tarjetas');
+  if ((a.tipo === 'ejemplo') && !(a.pasos && a.pasos.length)) err(d, 'sin pasos');
+  if (a.tipo === 'dibujo' && !a.referencia) err(d, 'sin referencia');
+}
 for (const id of IDS) {
   const s = S[id];
   if (!s) { err(id, 'FALTA'); continue; }
@@ -41,15 +51,20 @@ for (const id of IDS) {
   ['titulo', 'libro', 'lectura', 'objetivos', 'actividades', 'test'].forEach(k => { if (!s[k]) err(id, 'falta ' + k); });
   if (b.length < s.test.preguntas) err(id, 'banco menor que preguntas');
   b.forEach((q, i) => revisarPregunta(q, id + ' banco[' + i + ']'));
-  s.actividades.forEach((a, i) => {
-    const d = id + ' act[' + i + '] ' + a.tipo;
-    if (a.tipo === 'calculo' && !(typeof a.respuesta === 'number' && isFinite(a.respuesta))) err(d, 'sin respuesta numérica');
-    if (a.tipo === 'relacionar') { const bs = a.pares.map(p => p.b); if (new Set(bs).size !== bs.length) err(d, 'b repetidos'); }
-    if (a.tipo === 'ordenar' && !(a.items && a.items.length > 1)) err(d, 'items');
-    if (a.tipo === 'tarjetas' && !(a.tarjetas && a.tarjetas.length)) err(d, 'sin tarjetas');
-    if ((a.tipo === 'ejemplo') && !(a.pasos && a.pasos.length)) err(d, 'sin pasos');
-    if (a.tipo === 'dibujo' && !a.referencia) err(d, 'sin referencia');
-  });
+  s.actividades.forEach((a, i) => revisarActividad(a, id + ' act[' + i + '] ' + a.tipo));
+  const g = G[id];
+  if (g) {
+    const pq = g.preguntas || [], c = {};
+    pq.forEach((q, i) => {
+      c[q.tipo] = (c[q.tipo] || 0) + 1;
+      const d = 'guia_' + id + '[' + i + '] ' + (q.guia || '?');
+      if (!q.guia) err(d, 'sin referencia guia');
+      revisarPregunta(q, d);
+    });
+    (g.actividades || []).forEach((a, i) => revisarActividad(a, 'guia_' + id + ' act[' + i + '] ' + a.tipo));
+    const refs = Array.from(new Set(pq.map(q => q.guia))).join(' ');
+    console.log(`   guía: ${pq.length} preguntas ${JSON.stringify(c)} + ${(g.actividades || []).length} actividades | ${refs}`);
+  } else console.log('   guía: (sin archivo)');
 }
 for (const k of ['vf', 'normal']) {
   const f = F[k];

@@ -138,3 +138,37 @@ registrarFinal('normal', {
   banco: [ … ]
 });
 ```
+
+## registrarGuia(id, obj) — preguntas de la guía del final 2026-2
+
+Cada tema tiene además `docs/data/guia_sNN.js` con las preguntas y problemas de
+la guía del final 2026-2 que le tocan a ese tema, **ya corregidas** (la
+respuesta es la físicamente correcta según el libro, aunque la guía dijera
+otra cosa). El motor las mezcla solo; no son una sección aparte:
+
+- las `vf`, `opcion` y `numerica` entran al **banco del test** de la sección;
+- todas (también las `abierta`) forman la actividad final de la sección,
+  "Preguntas de la guía del final", para practicarlas completas;
+- en los ordinarios: las `vf` entran al banco del de falso o verdadero y las
+  demás al del examen escrito (con `tema` = la sección).
+
+```js
+(function () {
+  const R = String.raw;
+  registrarGuia('s05', {
+    preguntas: [
+      // Mismo formato que las del test, más:
+      //   guia: 'T19'   → número en la guía (T = teoría, P = problema; 'P10a' para incisos)
+      //   nota: R`…`    → SOLO si la guía traía la respuesta mal: qué decía y por qué está mal (1–2 frases).
+      { tipo: 'vf', guia: 'T19', texto: R`…`, respuesta: false, explicacion: R`…`,
+        nota: R`La guía lo daba como verdadero; …` },
+      { tipo: 'abierta', guia: 'T17', texto: R`¿Qué nos dice la distribución de Fermi-Dirac?`, modelo: R`…` },
+      { tipo: 'numerica', guia: 'P10a', texto: R`…`, respuesta: 2.81e3, tolerancia: 0.03, unidades: 'cm⁻³', explicacion: R`…` }
+    ],
+    actividades: [ /* opcional: dibujo, ejemplo, calculo… de problemas de la guía; se agregan a las de la sección */ ]
+  });
+})();
+```
+
+Preguntas de Miller con figura: `figura: { planos: [{ v: [[x,y,z], …], color: '#f59e0b', nombre: 'A', en: [x,y,z] /* dónde va la letra, opcional */ }], marcas: [{ p: [x,y,z], t: '½', dx, dy }] }`
+(coordenadas en fracciones de a; origen atrás-abajo-izquierda, x hacia el lector, y a la derecha, z arriba).

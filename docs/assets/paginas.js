@@ -96,10 +96,10 @@
       return;
     }
 
-    S.cargarScripts(['data/' + id + '.js']).then(() => {
+    S.cargarScripts(['data/' + id + '.js', 'data/guia_' + id + '.js']).then(() => {
       const sec = S.SECCIONES[id];
       if (!sec) { main.innerHTML = '<p>No se pudo cargar el contenido de esta sección.</p>'; return; }
-      pintarSeccion(sec, idx);
+      pintarSeccion(S.integrarGuia(sec), idx);
     });
   }
 
@@ -233,9 +233,10 @@
       ]));
       return;
     }
-    S.cargarScripts(['data/final_' + k + '.js']).then(() => {
+    S.cargarScripts(['data/final_' + k + '.js'].concat(S.MAPA.map(s => 'data/guia_' + s.id + '.js'))).then(() => {
       const conf = S.FINALES[k];
       if (!conf) { main.innerHTML = '<p>No se pudo cargar el examen.</p>'; return; }
+      if (!conf._conGuia) { conf._conGuia = true; conf.banco = conf.banco.concat(S.guiaParaFinal(k)); }
       $('#tituloBarra').textContent = conf.titulo;
       document.title = conf.titulo;
       portada(conf);

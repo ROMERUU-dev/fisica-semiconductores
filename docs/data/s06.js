@@ -63,15 +63,17 @@
     ],
     lectura: R`
 <h3>1. Deriva: el movimiento con campo</h3>
+<p>Los <b>portadores de carga</b> son las partículas móviles que transportan carga y forman la corriente: los electrones de conducción (−q) y los huecos (+q). El hueco es una cuasipartícula, pero transporta carga igual que el electrón: lo que define a un portador es la carga que mueve, no la energía (un fonón lleva energía y no es portador).</p>
 <p>Sin campo, los portadores se mueven al azar con su velocidad térmica (unos 10⁷ cm/s a 300 K) y chocan constantemente con la red y con las impurezas. Como cada choque los manda en una dirección cualquiera, su desplazamiento promedio es cero. El tiempo promedio entre choques es el <b>tiempo libre medio</b> t̄, del orden de 10⁻¹³ s.</p>
 <p>Con un campo ℰ, entre choque y choque el portador se acelera; en cada choque pierde lo ganado. El resultado es una velocidad neta pequeña, la <b>velocidad de deriva</b> (o de arrastre), proporcional al campo. Igualando lo que el campo le da de momento con lo que pierde en los choques sale:</p>
 <div class="formula">\[ \langle v_x \rangle = -\frac{q\bar t}{m_n^*}\,\mathcal{E}_x = -\mu_n \mathcal{E}_x \qquad \mu_n = \frac{q\bar t}{m_n^*} \]<p>µ es la movilidad (cm²/V·s). El signo menos indica que los electrones van contra el campo; los huecos van a favor.</p></div>
 <p><mark>La movilidad mide qué tan rápido deriva un portador por unidad de campo: µ = \(v_d\)/ℰ = q t̄/m*.</mark> Choques menos frecuentes (t̄ grande) o masa efectiva pequeña dan más movilidad. En Si puro, µₙ = 1350 y µₚ = 480 cm²/V·s; en GaAs, µₙ = 8500.</p>
+<p>La deriva es lenta comparada con el movimiento térmico. Con ℰ = 100 V/cm, en Si puro \(v_d\) = 1350 × 100 = 1.35×10⁵ cm/s, unas cien veces menos que la velocidad térmica. Es un pequeño corrimiento promedio encima de un movimiento al azar que sigue con todos sus choques.</p>
 
 <h3>2. Corriente, conductividad y resistividad</h3>
-<p>La densidad de corriente es carga × concentración × velocidad. Sumando electrones y huecos:</p>
+<p>La <b>densidad de corriente</b> J es la corriente que cruza una unidad de área perpendicular al flujo (A/cm²; I = J·A). Para cada tipo de portador vale carga × concentración × velocidad. Sumando electrones y huecos:</p>
 <div class="formula">\[ J_x = q\,(n\mu_n + p\mu_p)\,\mathcal{E}_x = \sigma\,\mathcal{E}_x \qquad \rho = \frac{1}{\sigma} \qquad R = \frac{\rho L}{A} \]<p>J = σℰ es la ley de Ohm microscópica. Integrada sobre una barra de largo L y sección A da V = IR.</p></div>
-<p><mark>Electrones y huecos derivan en sentidos opuestos, pero como tienen carga opuesta sus corrientes de deriva van en el mismo sentido (el del campo) y se suman.</mark></p>
+<p><mark>Electrones y huecos derivan en sentidos opuestos, pero como tienen carga opuesta sus corrientes de deriva van en el mismo sentido (el del campo) y se suman.</mark> Al revés, si dos cargas opuestas se mueven en el <i>mismo</i> sentido (por ejemplo, electrones y huecos que se difunden juntos), sus corrientes se restan.</p>
 <ul>
 <li>En un material tipo n, σ ≈ q·n₀·µₙ. Ejemplo: Si con Nd = 10¹⁶ cm⁻³ y µₙ ≈ 1350 da σ = 2.16 (Ω·cm)⁻¹ y ρ = 0.463 Ω·cm.</li>
 <li>Si intrínseco: σ = q·nᵢ(µₙ + µₚ) = 4.39×10⁻⁶ (Ω·cm)⁻¹, o sea ρ ≈ 2.3×10⁵ Ω·cm. Dopar cambia ρ en muchos órdenes de magnitud.</li>
@@ -82,16 +84,17 @@
 <h3>3. La movilidad depende de la temperatura y del dopaje</h3>
 <p>Hay dos mecanismos principales de dispersión:</p>
 <ul>
-<li><b>Dispersión por la red (fonones).</b> Al calentar, la red vibra más y los choques aumentan: \(\mu_L \propto T^{-3/2}\).</li>
+<li><b>Dispersión por la red (fonones).</b> Al calentar, la red vibra más, los choques aumentan y la movilidad <b>baja</b>: \(\mu_L \propto T^{-3/2}\).</li>
 <li><b>Dispersión por impurezas ionizadas.</b> Un portador que pasa cerca de un ion se desvía por atracción o repulsión de Coulomb. Uno rápido pasa de largo y se desvía menos, así que este mecanismo pesa más a baja temperatura: \(\mu_I \propto T^{3/2}\). Además crece con la concentración de impurezas.</li>
 </ul>
 <div class="formula">\[ \frac{1}{\mu} = \frac{1}{\mu_L} + \frac{1}{\mu_I} \]<p>Regla de Matthiessen: los "inversos" (las tasas de choque) se suman. Por eso la movilidad total siempre es menor que la más chica de las dos.</p></div>
-<p><mark>La dispersión por la red domina a alta temperatura (µ ∝ T^−3/2) y la dispersión por impurezas ionizadas domina a baja temperatura y con dopaje alto (µ ∝ T^3/2).</mark> <mark>A mayor dopaje, menor movilidad.</mark></p>
+<p><mark>La dispersión por la red domina a alta temperatura (µ ∝ T^−3/2) y la dispersión por impurezas ionizadas domina a baja temperatura y con dopaje alto (µ ∝ T^3/2).</mark> <mark>A mayor dopaje, menor movilidad.</mark> Por eso, con dopaje alto ya no sirve µₙ = 1350: hay que leer µ de la gráfica de movilidad contra dopaje (Streetman fig. 3-23). Por ejemplo, con 10¹⁷ cm⁻³ de donadores µₙ ≈ 700 cm²/V·s.</p>
 ` + figMov + R`
-<div class="trampa"><b>Trampa de examen.</b> "La movilidad aumenta con el dopaje porque hay más portadores": <b>Falso</b>, hay más iones que dispersan. Ojo con "al calentar un semiconductor su conductividad aumenta": en uno <b>intrínseco</b> es verdadero (nᵢ crece exponencialmente y gana a la baja de movilidad). En un extrínseco dentro de la región extrínseca n₀ ≈ Nd no cambia y la movilidad baja, así que σ puede bajar un poco.</div>
+<p>El máximo de la curva total está donde los dos mecanismos pesan igual. <mark>No hay una temperatura fija de movilidad máxima: el máximo depende del dopaje.</mark> Con dopaje ligero queda muy por debajo de 300 K (a temperatura ambiente ya manda la red). Al dopar más, la dispersión por impurezas pesa más, el cruce se corre hacia temperaturas más altas y el valor máximo baja.</p>
+<div class="trampa"><b>Trampa de examen.</b> "La movilidad aumenta con el dopaje porque hay más portadores": <b>Falso</b>, hay más iones que dispersan. Ojo con "al calentar un semiconductor su conductividad aumenta": en uno <b>intrínseco</b> es verdadero (nᵢ crece exponencialmente y gana a la baja de movilidad). En un extrínseco dentro de la región extrínseca (en Si con dopaje moderado, más o menos de 150 a 450 K) n₀ ≈ Nd no cambia y la movilidad baja, así que σ baja un poco al calentar; sólo a T alta, cuando nᵢ alcanza al dopaje, vuelve a subir con fuerza.</div>
 
 <h3>4. Campos altos: saturación de velocidad</h3>
-<p>A campos bajos \(v_d\) = µℰ es lineal. Pero cuando el campo es grande (arriba de ~10³–10⁴ V/cm en Si), la velocidad de deriva se vuelve comparable con la térmica: los portadores se calientan (<b>portadores calientes</b>) y empiezan a perder la energía extra emitiendo fonones ópticos. <mark>A campos altos la velocidad de deriva deja de crecer con el campo y se satura en unos 10⁷ cm/s en Si.</mark></p>
+<p>A campos bajos \(v_d\) = µℰ es lineal. Pero cuando el campo es grande (arriba de ~10³–10⁴ V/cm en Si), la velocidad de deriva se vuelve comparable con la térmica: los portadores se calientan (<b>portadores calientes</b>: su energía promedio queda por encima de la de equilibrio con la red, aunque el cristal siga a 300 K) y empiezan a perder la energía extra emitiendo fonones ópticos. <mark>A campos altos la velocidad de deriva deja de crecer con el campo y se satura en unos 10⁷ cm/s en Si.</mark> Por eso se le llama también <b>velocidad limitada por dispersión</b>: la energía que agrega el campo se va a la red en lugar de acelerar a los portadores.</p>
 <div class="ejemplo"><b>Ejemplo (Ejemplo 3-7 del libro).</b> (a) Barra de Si de 1 µm de largo y 100 µm² de sección, con 10¹⁷ cm⁻³ de P y 10 V. El campo es 10 V/10⁻⁴ cm = 10⁵ V/cm: está saturado. I = q·A·n·\(v_s\) = (1.6×10⁻¹⁹)(10⁻⁶ cm²)(10¹⁷)(10⁷) = 0.16 A. (b) En Si puro con 100 V/cm, \(v_d\) = 1350 × 100 = 1.35×10⁵ cm/s y cruzar 1 µm toma 0.74 ns; con 10⁵ V/cm toma 10⁻⁴/10⁷ = 10 ps.</div>
 <div class="trampa"><b>Trampa de examen.</b> "Si se duplica el voltaje en una barra corta de Si, la corriente siempre se duplica": <b>Falso</b> si el campo ya está en saturación; ahí la corriente casi no cambia.</div>
 

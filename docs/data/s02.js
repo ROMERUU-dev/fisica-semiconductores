@@ -26,7 +26,8 @@
 <div class="trampa"><b>Trampa de examen.</b> La destilación y la reducción con H₂ son dos pasos distintos: primero se destila para separar impurezas y después se reduce con hidrógeno para recuperar el Si. Y el producto de ese proceso todavía no es un cristal.</div>
 
 <h3>2. El método Czochralski</h3>
-<p>Es el método con el que se hace casi todo el silicio de los circuitos integrados. <mark>Se funde el EGS en un crisol de cuarzo, se toca la superficie con una semilla monocristalina y se jala lentamente hacia arriba mientras gira; el Si solidifica copiando la orientación de la semilla.</mark> El crisol gira en sentido contrario para mezclar el fundido y uniformar la temperatura. La velocidad de jalado y la temperatura controlan el diámetro del lingote. El dopante (B, P, As…) se agrega directamente al fundido. Todo se hace en atmósfera inerte, cerca del punto de fusión del Si (~1415 °C).</p>
+<p>Es el método con el que se hace casi todo el silicio de los circuitos integrados. <mark>Se funde el EGS en un crisol de cuarzo, se toca la superficie con una semilla monocristalina y se jala lentamente hacia arriba mientras gira; el Si solidifica copiando la orientación de la semilla.</mark> El crisol gira en sentido contrario para mezclar el fundido y uniformar la temperatura. La velocidad de jalado y la temperatura controlan el diámetro del lingote. El dopante (B, P, As…) se agrega directamente al fundido. Todo se hace en atmósfera inerte, cerca del punto de fusión del Si (≈ 1414 °C).</p>
+<p>En sentido estricto, el método Czochralski es solo el <b>crecimiento del lingote</b> a partir del fundido; los pasos de la sección anterior (MGS → SiHCl₃ → EGS) son la preparación de la materia prima. En el examen suelen pedirse juntos, pero conviene saber dónde empieza cada uno.</p>
 <figure><svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
 <defs><marker id="s02cz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
 <path d="M90 140 L90 230 L270 230 L270 140" fill="none" stroke="#64748b" stroke-width="5"/>
@@ -45,9 +46,13 @@
 <path d="M66 160 l10 6 l-10 6 l10 6 l-10 6 l10 6 l-10 6" fill="none" stroke="#dc2626" stroke-width="2"/>
 <text x="180" y="252" text-anchor="middle" font-size="12" fill="#555">interfaz sólido–líquido: el Si copia la orientación de la semilla</text>
 </svg><figcaption>Esquema del jalado Czochralski: la semilla define la orientación; el lingote crece en la interfaz con el fundido.</figcaption></figure>
-<p>Variantes y alternativas que vale la pena reconocer:</p>
+<p>Variantes del Czochralski (siguen jalando una semilla desde un crisol):</p>
 <ul>
-<li><b>Czochralski encapsulado en líquido (LEC):</b> para GaAs e InP. Una capa de B₂O₃ fundido flota sobre el líquido y evita que se escape el elemento volátil (As o P).</li>
+<li><b>Czochralski encapsulado en líquido (LEC):</b> para GaAs e InP. Una capa de B₂O₃ fundido flota sobre el líquido y evita que se escape el elemento volátil (As o P). Además la cámara se llena de gas inerte a presión. Aquí entra el <b>principio de Pascal</b>: un cambio de presión aplicado a un fluido encerrado se transmite sin disminuir a todos sus puntos y a las paredes del recipiente (y en un fluido en reposo la presión actúa perpendicular a cada superficie). Así, la presión del gas pasa a través del B₂O₃ líquido a toda la superficie del fundido y frena la salida del As. (Las ventanas redondeadas de los aviones no tienen que ver con Pascal: se deben a que en las esquinas agudas se concentran los esfuerzos y nacen grietas por fatiga.)</li>
+<li><b>Czochralski con campo magnético (MCz):</b> como el Si fundido conduce, un campo magnético frena las corrientes de convección del fundido; así se controla mejor cuánto oxígeno del crisol entra al cristal y el dopaje sale más uniforme.</li>
+</ul>
+<p>Otros métodos, que <b>no</b> son variantes del Czochralski:</p>
+<ul>
 <li><b>Zona flotante:</b> se funde solo una zona angosta de una barra que se recorre de un extremo al otro. <mark>En la zona flotante no hay crisol, así que el Si no se contamina con oxígeno y sale más puro que el Czochralski.</mark> Además, como casi todas las impurezas prefieren quedarse en el líquido, la zona las arrastra hacia un extremo.</li>
 <li><b>Bridgman:</b> el material se funde en un bote y se solidifica de un extremo al otro moviéndolo a través de un gradiente de temperatura. Se usa para compuestos como el GaAs.</li>
 </ul>
@@ -78,7 +83,8 @@
 <h3>5. Acople de red y aleaciones</h3>
 <p>Para que una heteroepitaxia salga bien, la capa y el sustrato deben tener la misma estructura y casi la misma constante de red. Eso es el <b>acople de red</b> (lattice matching). El desajuste se mide así:</p>
 <div class="formula">\[ f = \frac{a_{\text{capa}} - a_{\text{sustrato}}}{a_{\text{sustrato}}}\times 100\,\% \]<p>Ejemplo: AlAs sobre GaAs, f ≈ 0.1 %, casi acoplado; Ge sobre Si, f ≈ 4 %.</p></div>
-<p><mark>Si el desajuste es de pocos por ciento y la capa es más delgada que un espesor crítico, la capa crece deformada adaptándose al sustrato (pseudomórfica); si se pasa de ese espesor aparecen dislocaciones de desajuste (misfit dislocations).</mark> En el examen 1 el profe manejó un desajuste máximo de alrededor de 10 % para que el crecimiento sea viable; el libro no da una cifra única.</p>
+<p><mark>Si el desajuste es de pocos por ciento y la capa es más delgada que un espesor crítico, la capa crece deformada adaptándose al sustrato (pseudomórfica); si se pasa de ese espesor aparecen dislocaciones de desajuste (misfit dislocations).</mark> Pseudomórfica quiere decir que la capa tiene una constante de red natural distinta, pero se estira o se comprime elásticamente para tomar, en el plano de la interfaz, la constante de red del sustrato, sin dislocaciones. Las dislocaciones de desajuste son defectos de línea en la interfaz que liberan esa deformación cuando la capa ya es demasiado gruesa.</p>
+<p>¿Qué tan chico tiene que ser el desajuste? No hay un "10 %" que sirva de criterio, y el libro no da esa cifra. Para crecer capas gruesas libres de defectos el desajuste debe ser muy pequeño, típicamente del orden de 1 % o menos (AlAs sobre GaAs, ≈ 0.1 %). Con unos pocos por ciento solo crecen bien capas delgadas, por debajo del espesor crítico, y <b>entre mayor es el desajuste, más delgado es el espesor crítico</b>: para Ge sobre Si (≈ 4 %) son apenas unas cuantas capas atómicas. Con un 10 % la capa se llenaría de dislocaciones casi desde el inicio (Streetman §1.4.1).</p>
 <p>Las aleaciones permiten ajustar a la vez la constante de red y la banda prohibida. En una ternaria como Al<sub>x</sub>Ga<sub>1−x</sub>As, <b>x es la fracción de Al en la subred del grupo III</b>; el As ocupa toda la subred del grupo V. Las cuaternarias (InGaAsP) cambian la composición en las dos subredes y dan más libertad.</p>
 <div class="formula">\[ a(x) = x\,a_{A} + (1-x)\,a_{B} \]<p>Ley de Vegard: la constante de red de la aleación A<sub>x</sub>B<sub>1−x</sub> varía linealmente entre la de sus dos extremos.</p></div>
 <p><mark>Como AlAs y GaAs miden casi lo mismo (~5.65 Å), el AlGaAs queda acoplado al GaAs en cualquier composición.</mark> En cambio, el InGaAs solo queda acoplado al InP con una composición: In₀.₅₃Ga₀.₄₇As. El InGaP queda acoplado al GaAs con ~50 % de In.</p>
@@ -114,7 +120,7 @@
           { frente: 'Homoepitaxia vs heteroepitaxia', reverso: 'Homo: mismo material que el sustrato (Si sobre Si). Hetero: material distinto (AlGaAs sobre GaAs).' },
           { frente: 'Métodos de epitaxia', reverso: 'VPE (CVD que da monocristal, incluye MOCVD), LPE (fase líquida) y MBE (haces moleculares en ultra alto vacío).' },
           { frente: '¿Qué es el lattice matching?', reverso: 'Que la capa y el sustrato tengan la misma estructura y casi la misma constante de red, para crecer sin esfuerzos ni dislocaciones.' },
-          { frente: '¿Qué es una capa pseudomórfica?', reverso: 'Una capa delgada con pocos por ciento de desajuste que crece deformada, adoptando la constante de red del sustrato.' },
+          { frente: '¿Qué es una capa pseudomórfica?', reverso: 'Una capa delgada cuya constante de red natural es distinta (pocos por ciento de desajuste) que crece deformada elásticamente, adoptando en el plano la constante de red del sustrato, sin dislocaciones mientras no pase el espesor crítico.' },
           { frente: 'Zona flotante: ventaja', reverso: 'No usa crisol: no hay contaminación por oxígeno del cuarzo y además purifica arrastrando impurezas.' },
           { frente: '¿Para qué sirve el B₂O₃ en LEC?', reverso: 'Cubre el GaAs fundido para que no se evapore el As.' }
         ]

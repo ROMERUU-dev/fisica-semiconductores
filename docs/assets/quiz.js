@@ -1,7 +1,7 @@
 /* Motor de exámenes: test de sección y ordinarios. */
 (function () {
   'use strict';
-  const { el, barajar, mate, numeroDe, cerca, formatoNum, pct } = window.Semis;
+  const { el, barajar, mate, numeroDe, cerca, formatoNum, pct, cubo } = window.Semis;
 
   // Sortea preguntas: por tipo (seleccion) o N al azar; revuelve opciones.
   function sortear(conf) {
@@ -14,6 +14,8 @@
       // Agrupa como examen escrito: abiertas, opción, V/F, numéricas
       const orden = { abierta: 0, opcion: 1, vf: 2, numerica: 3 };
       elegidas = barajar(elegidas).sort((a, b) => orden[a.tipo] - orden[b.tipo]);
+    } else if (conf.enOrden) {
+      elegidas = conf.banco.slice();
     } else {
       elegidas = barajar(conf.banco).slice(0, conf.preguntas || 10);
     }
@@ -79,7 +81,14 @@
       const caja = el('div', { class: 'pregunta', id: 'q' + i });
       caja.appendChild(el('div', { class: 'cab' }, [
         el('span', { class: 'nq', text: (i + 1) + '.' }),
-        el('div', { class: 'txt' }, [el('div', { class: 'etq', text: ETIQUETA[q.tipo] || '' }), el('div', { html: q.texto })])
+        el('div', { class: 'txt' }, [
+          el('div', { class: 'etq' }, [
+            document.createTextNode(ETIQUETA[q.tipo] || ''),
+            q.guia ? el('span', { class: 'insignia-guia', text: 'Guía del final · ' + q.guia.replace(/^T/, 'teoría ').replace(/^P/, 'problema ') }) : null
+          ]),
+          el('div', { html: q.texto }),
+          q.figura ? el('div', { class: 'figura-q', html: cubo(q.figura) }) : null
+        ])
       ]));
       const zona = el('div', { class: 'zona' });
       if (q.tipo === 'vf') {
@@ -167,6 +176,7 @@
             } }));
           });
           salida.appendChild(ae);
+          if (q.nota) salida.appendChild(el('div', { class: 'nota-guia', html: '<b>⚠ Ojo con la guía.</b> ' + q.nota }));
           return;
         }
         let ok = false, tu = '', correcta = '';
@@ -192,6 +202,7 @@
         if (!ok && q.tipo !== 'opcion') html += 'Tu respuesta: ' + tu + '. Correcta: <b>' + correcta + '</b>. ';
         html += q.explicacion || '';
         salida.appendChild(el('div', { class: 'resultado', html }));
+        if (q.nota) salida.appendChild(el('div', { class: 'nota-guia', html: '<b>⚠ Ojo con la guía.</b> ' + q.nota }));
       });
       mate(cont);
       mostrarVeredicto();

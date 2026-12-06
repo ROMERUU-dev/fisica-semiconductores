@@ -20,8 +20,33 @@
 
   const SECCIONES = {};
   const FINALES = {};
+  const GUIA = {};   // preguntas de la guía del final, por sección (data/guia_sNN.js)
   window.registrarSeccion = function (obj) { SECCIONES[obj.id] = obj; };
   window.registrarFinal = function (clave, obj) { FINALES[clave] = obj; };
+  window.registrarGuia = function (id, obj) { GUIA[id] = obj; };
+
+  // Mezcla la guía en la sección: test (lo que se califica solo), actividades y una práctica completa.
+  function integrarGuia(sec) {
+    const g = GUIA[sec.id];
+    if (!g || sec._conGuia) return sec;
+    sec._conGuia = true;
+    const pq = g.preguntas || [];
+    sec.test = Object.assign({}, sec.test, {
+      banco: sec.test.banco.concat(pq.filter(q => q.tipo !== 'abierta' && !q.soloPractica))
+    });
+    sec.actividades = (sec.actividades || []).concat(g.actividades || []);
+    if (pq.length) sec.actividades.push({ tipo: 'practica', titulo: 'Preguntas de la guía del final, corregidas', preguntas: pq });
+    return sec;
+  }
+  // Preguntas de la guía para un ordinario: las vf al de falso o verdadero, el resto al escrito.
+  function guiaParaFinal(clave) {
+    const extra = [];
+    MAPA.forEach(s => ((GUIA[s.id] || {}).preguntas || []).forEach(q => {
+      if (q.soloPractica) return;
+      if ((clave === 'vf') === (q.tipo === 'vf')) extra.push(Object.assign({ tema: s.id }, q));
+    }));
+    return extra;
+  }
 
   // ---------- Almacenamiento ----------
   const CLAVE = 'semis.v1';
@@ -189,13 +214,59 @@
     return (+m) + '×10^' + (+ex);
   }
 
+  // ---------- Cubo con planos (índices de Miller) ----------
+  // f = { planos: [{ v: [[x,y,z],…], color, nombre }], marcas: [{ p: [x,y,z], t: '½', dx, dy }], flechas: [{ de, a, t }] }
+  // Origen atrás-abajo-izquierda; x hacia el lector, y a la derecha, z arriba (como en Streetman y en la guía).
+  const COLORES = ['#f59e0b', '#3b82f6', '#10b981', '#ef4444'];
+  let nCubo = 0;
+  function cubo(f) {
+    f = f || {};
+    const s = 120, ox = 104, oy = 178;
+    const P = (v) => [ox - 0.543 * s * v[0] + s * v[1], oy + 0.371 * s * v[0] - s * v[2]];
+    const r = n => Math.round(n * 10) / 10;
+    const linea = (a, b, extra) => { const p = P(a), q = P(b); return '<line x1="' + r(p[0]) + '" y1="' + r(p[1]) + '" x2="' + r(q[0]) + '" y2="' + r(q[1]) + '" ' + extra + '/>'; };
+    const texto = (p, t, extra) => '<text x="' + r(p[0]) + '" y="' + r(p[1]) + '" ' + (extra || '') + '>' + t + '</text>';
+    const id = 'cb' + (++nCubo);
+    let svg = '<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" class="cubo-miller" role="img" aria-label="Cubo unitario con planos">';
+    svg += '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs>';
+    // ejes
+    [[1.42, 0, 0, 'x'], [0, 1.36, 0, 'y'], [0, 0, 1.38, 'z']].forEach(([x, y, z, n]) => {
+      svg += linea([0, 0, 0], [x, y, z], 'stroke="#16a34a" stroke-width="1.3" marker-end="url(#' + id + ')"');
+      const p = P([x, y, z]);
+      svg += texto([p[0] + (n === 'x' ? -12 : n === 'y' ? 4 : 6), p[1] + (n === 'x' ? 4 : n === 'y' ? 14 : 4)], n, 'font-size="15" font-style="italic" fill="#16a34a"');
+    });
+    // aristas: las tres que salen del origen quedan ocultas (punteadas)
+    const E = [];
+    for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) {
+      const va = [a & 1, (a >> 1) & 1, (a >> 2) & 1], vb = [b & 1, (b >> 1) & 1, (b >> 2) & 1];
+      if (va.reduce((n, c, i) => n + (c !== vb[i]), 0) === 1) E.push([va, vb, a === 0]);
+    }
+    E.filter(e => e[2]).forEach(e => { svg += linea(e[0], e[1], 'stroke="#9ca3af" stroke-dasharray="4 3"'); });
+    (f.planos || []).forEach((pl, i) => {
+      const pts = pl.v.map(P);
+      const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+      pts.sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+      const col = pl.color || COLORES[i % COLORES.length];
+      svg += '<polygon points="' + pts.map(p => r(p[0]) + ',' + r(p[1])).join(' ') + '" fill="' + col + '" fill-opacity="0.42" stroke="' + col + '" stroke-width="1.6" stroke-linejoin="round"/>';
+      const pe = pl.en ? P(pl.en) : [cx, cy];
+      if (pl.nombre) svg += texto([pe[0] - 5, pe[1] + 5], pl.nombre, 'font-size="15" font-weight="bold" fill="#1f2937"');
+    });
+    E.filter(e => !e[2]).forEach(e => { svg += linea(e[0], e[1], 'stroke="#374151" stroke-width="1.3"'); });
+    (f.marcas || []).forEach(m => {
+      const p = P(m.p);
+      svg += '<circle cx="' + r(p[0]) + '" cy="' + r(p[1]) + '" r="2.6" fill="#111827"/>';
+      svg += texto([p[0] + (m.dx === undefined ? 6 : m.dx), p[1] + (m.dy === undefined ? -6 : m.dy)], m.t, 'font-size="14" fill="#111827"');
+    });
+    return svg + '</svg>';
+  }
+
   // ---------- Service worker (para estudiar sin internet) ----------
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 
   window.Semis = {
-    MAPA, SECCIONES, FINALES, leer, guardar, modificar, aprobada, desbloqueada, todasAprobadas, finalesDesbloqueados,
+    MAPA, SECCIONES, FINALES, GUIA, integrarGuia, guiaParaFinal, cubo, leer, guardar, modificar, aprobada, desbloqueada, todasAprobadas, finalesDesbloqueados,
     modoLibre, registrarIntento, registrarFinalIntento, $, $$, el, barajar, pct, fecha, mate, param, cargarScripts,
     evaluar, numeroDe, cerca, formatoNum, CONSTANTES
   };

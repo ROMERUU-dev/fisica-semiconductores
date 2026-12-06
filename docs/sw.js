@@ -1,6 +1,6 @@
 /* Service worker: la red primero para el portal (siempre la versión nueva si hay internet)
    y caché como respaldo para estudiar sin conexión; KaTeX desde caché. */
-const CACHE = 'semis-v2';
+const CACHE = 'semis-v3';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())

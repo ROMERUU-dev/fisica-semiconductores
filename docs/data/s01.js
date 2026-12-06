@@ -48,6 +48,7 @@
 <div class="formula">\[ N_{V} = \frac{\text{átomos por celda}}{a^{3}} \qquad N_{S} = \frac{\text{átomos en el plano}}{\text{área del plano en la celda}} \]<p>Con a en cm (1 Å = 10⁻⁸ cm), N_V sale en cm⁻³ y N_S en cm⁻².</p></div>
 <div class="ejemplo"><b>Ejemplo.</b> Si, a = 5.43 Å, 8 átomos por celda: N_V = 8/(5.43×10⁻⁸ cm)³ = 5.0×10²² átomos/cm³. En el plano (100) de la celda hay 4 esquinas (¼ cada una) y 1 átomo en el centro de la cara: 2 átomos en un área a², así que N_S = 2/(5.43×10⁻⁸)² = 6.78×10¹⁴ cm⁻².</div>
 <p>Para una fcc las áreas son: plano (100) → a², plano (110) → √2·a², plano (111) → (√3/2)·a². En los tres casos la fcc tiene 2 átomos efectivos en el plano.</p>
+<p>Las áreas son las mismas para cualquier red cúbica; lo que cambia es cuántos átomos caen en el plano. En la sc: (100) → 1, (110) → 1, (111) → ½. En la bcc: (100) → 1, (110) → 2 (el átomo del centro del cubo cae justo en ese plano), (111) → ½. En el triángulo (111) cada esquina aporta solo ⅙. Como la densidad de átomos cambia de un plano a otro, <mark>un cristal es anisótropo: sus propiedades dependen de la dirección en que las midas</mark>; un material isótropo, como un vidrio, se comporta igual en todas.</p>
 <div class="trampa"><b>Trampa de examen.</b> 1 Å = 10⁻⁸ cm, con exponente <b>negativo</b>. Si escribes 3×10⁸ cm el resultado sale absurdo (~10⁻²⁵ átomos/cm³). Revisa siempre que una densidad de sólido quede del orden de 10²² a 10²³ cm⁻³.</div>
 
 <h3>6. Índices de Miller</h3>

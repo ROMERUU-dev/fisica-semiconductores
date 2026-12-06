@@ -5,7 +5,8 @@
 
   const NOMBRE = {
     tarjetas: 'Tarjetas de memoria', ejemplo: 'Ejemplo guiado', calculo: 'Cálculo',
-    relacionar: 'Relacionar', ordenar: 'Ordenar', dibujo: 'Dibujo en la pizarra'
+    relacionar: 'Relacionar', ordenar: 'Ordenar', dibujo: 'Dibujo en la pizarra',
+    practica: 'Práctica tipo examen'
   };
 
   function tarjetas(a, caja) {
@@ -113,6 +114,11 @@
   function dibujo(a, caja) {
     caja.appendChild(el('div', { class: 'enunciado', html: a.enunciado }));
     const ref = el('div', { class: 'oculto', html: a.referencia });
+    if (a.figuras && a.figuras.length) {
+      ref.appendChild(el('div', { class: 'figuras-ref' }, a.figuras.map(f => el('figure', {}, [
+        el('div', { html: window.Semis.cubo(f) }), f.pie ? el('figcaption', { html: f.pie }) : null
+      ]))));
+    }
     caja.appendChild(el('div', { class: 'fila' }, [
       el('button', { class: 'btn primario', text: '✎ Abrir pizarra', onclick: () => window.Pizarra && window.Pizarra.abrir() }),
       el('button', { class: 'btn', text: 'Ver referencia', onclick: () => { ref.classList.toggle('oculto'); mate(ref); } })
@@ -120,7 +126,24 @@
     caja.appendChild(ref);
   }
 
-  const TIPOS = { tarjetas, ejemplo, calculo, relacionar, ordenar, dibujo };
+  // Todas las preguntas de la guía del final que tocan a este tema, en el orden de la guía.
+  function practica(a, caja) {
+    const n = a.preguntas.length;
+    const conNota = a.preguntas.filter(q => q.nota).length;
+    caja.appendChild(el('p', { html: 'Son las <b>' + n + ' preguntas</b> de la guía del final que corresponden a este tema, con la respuesta correcta según el libro. '
+      + (conNota ? 'En <b>' + conNota + '</b> de ellas la guía traía la respuesta mal o incompleta: al revisar verás la nota <b>⚠ Ojo con la guía</b>.' : '') }));
+    caja.appendChild(el('p', { class: 'chica', text: 'Las de respuesta abierta te las autocalificas comparando con la respuesta modelo. Esta práctica no cuenta para desbloquear secciones; las de opción, cálculo y falso o verdadero también te pueden salir en el test.' }));
+    const zona = el('div', { class: 'practica-guia' });
+    const btn = el('button', { class: 'btn primario', text: 'Empezar práctica (' + n + ' preguntas)', onclick: () => {
+      btn.textContent = 'Empezar de nuevo';
+      window.Examen.montar(zona, { conf: { banco: a.preguntas, enOrden: true, aprobar: 0.8 } });
+      zona.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } });
+    caja.appendChild(btn);
+    caja.appendChild(zona);
+  }
+
+  const TIPOS = { tarjetas, ejemplo, calculo, relacionar, ordenar, dibujo, practica };
 
   function montar(cont, actividades) {
     cont.innerHTML = '';

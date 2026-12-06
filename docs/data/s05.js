@@ -122,9 +122,9 @@
 
 <h3>3. La distribución de Fermi–Dirac</h3>
 <div class="formula">\[ f(E) = \frac{1}{1 + e^{(E - E_F)/kT}} \]<p>f(E) es la probabilidad de que un estado <b>disponible</b> de energía E esté ocupado por un electrón a la temperatura T. 1 − f(E) es la probabilidad de que esté vacío (de que haya un hueco).</p></div>
-<p><mark>A cualquier temperatura, un estado con E = EF tiene una probabilidad de exactamente 1/2 de estar ocupado.</mark> A 0 K la función es un escalón: todo lo que está debajo de EF está lleno y todo lo de arriba, vacío. A temperatura mayor la transición se suaviza, pero siempre de forma simétrica: la probabilidad de que un estado ΔE arriba de EF esté lleno es igual a la de que uno ΔE abajo esté vacío.</p>
+<p><mark>A cualquier temperatura, un estado con E = EF tiene una probabilidad de exactamente 1/2 de estar ocupado.</mark> A 0 K la función es un escalón: todo lo que está debajo de EF está lleno y todo lo de arriba, vacío. A temperatura mayor la transición se suaviza, pero siempre de forma simétrica: la probabilidad de que un estado ΔE arriba de EF esté lleno es igual a la de que uno ΔE abajo esté vacío. Cuidado: «EF es la energía del electrón más energético a 0 K» sólo vale en metales; en un semiconductor EF cae en la brecha, donde no hay estados, y a 0 K el electrón más energético está en Ev.</p>
 ` + figFD + R`
-<p>Cuando E − EF es varias veces kT (en la práctica ≥ 3kT), el 1 del denominador ya no pesa y se usa la <b>aproximación de Boltzmann</b>: \(f(E) \approx e^{-(E-E_F)/kT}\). Si EF se acerca a menos de ~3kT de una banda (dopaje altísimo) el material es <b>degenerado</b> y esa aproximación ya no sirve.</p>
+<p>Cuando E − EF es varias veces kT (en la práctica ≥ 3kT), el 1 del denominador ya no pesa y se usa la <b>aproximación de Boltzmann</b>: \(f(E) \approx e^{-(E-E_F)/kT}\). Si EF queda a menos de ~3kT de una banda (dopaje altísimo) esa aproximación empieza a fallar.</p>
 <p><mark>El número de electrones a una energía es el producto de la densidad de estados N(E) por la probabilidad f(E); en la banda prohibida no hay estados, aunque f valga 1/2 ahí.</mark></p>
 <div class="trampa"><b>Trampa de examen.</b> "La probabilidad de que un electrón tenga la energía Eᵢ es 50 %" (pregunta 21 del examen 1). Sólo es cierto si el material es intrínseco, porque entonces EF = Eᵢ. En un tipo n, EF está arriba de Eᵢ y f(Eᵢ) > 1/2. Y aun así, en Eᵢ no hay estados, así que no hay electrones ahí.</div>
 
@@ -142,9 +142,11 @@
 <p><mark>n₀·p₀ = nᵢ² se cumple en equilibrio aunque el material esté dopado: si una concentración sube, la otra baja.</mark></p>
 <div class="ejemplo"><b>Ejemplo (Ejemplo 3-5 del libro).</b> Si con 10¹⁷ cm⁻³ de As a 300 K. Como Nd ≫ nᵢ, n₀ ≈ 10¹⁷ cm⁻³. Entonces p₀ = nᵢ²/n₀ = 2.25×10²⁰/10¹⁷ = 2.25×10³ cm⁻³ y EF − Eᵢ = 0.0259·ln(10¹⁷/1.5×10¹⁰) = 0.407 eV, arriba de Eᵢ.</div>
 <p><mark>EF queda en Eᵢ si el material es intrínseco, arriba de Eᵢ (hacia Ec) si es tipo n y abajo de Eᵢ (hacia Ev) si es tipo p; entre más dopado, más se acerca a la banda.</mark></p>
+<p>Con dopaje altísimo (del orden de 10¹⁹ cm⁻³ o más en Si, comparable con Nc) el material es <b>degenerado</b> (Streetman §3.3). <mark>En un semiconductor degenerado EF entra a la banda (arriba de Ec en un n⁺, abajo de Ev en un p⁺) y ya no vale la aproximación de Boltzmann; los minoritarios son poquísimos, pero no cero.</mark> Además los niveles de impureza, tan juntos, forman una banda que se une con la de conducción (o la de valencia).</p>
+<p>En equilibrio EF es además el mismo en toda la muestra: no tiene saltos ni pendiente (dEF/dx = 0, Streetman §3.5; se detalla en la sección 6). Si el dopaje no es uniforme, lo que se curva son las bandas.</p>
 
 <h3>6. Compensación y neutralidad de carga</h3>
-<p>Si un material tiene donadores y aceptores a la vez, los electrones de los donadores primero llenan a los aceptores. El material debe ser eléctricamente neutro:</p>
+<p>Si un material tiene donadores y aceptores a la vez (está <b>compensado</b>), los electrones de los donadores primero llenan a los aceptores. No es recombinación de pares: cada electrón baja del nivel Ed al Ea y quedan dos iones fijos, Nd⁺ y Na⁻. Con Nd = Na queda totalmente compensado y n₀ = p₀ = nᵢ. El material debe ser eléctricamente neutro:</p>
 <div class="formula">\[ p_0 + N_d^+ = n_0 + N_a^- \]<p>Cargas positivas (huecos y donadores ionizados) = cargas negativas (electrones y aceptores ionizados).</p></div>
 <p><mark>En un material compensado manda el dopante mayor, y la concentración efectiva es la diferencia: si Nd > Na, n₀ ≈ Nd − Na.</mark> Por ejemplo, Nd = 10¹⁶ y Na = 4×10¹⁵ cm⁻³ da un tipo n con n₀ = 6×10¹⁵ cm⁻³. Si Nd − Na no es mucho mayor que nᵢ, se resuelve la ecuación completa: \(n_0 = \tfrac{N_d - N_a}{2} + \sqrt{\left(\tfrac{N_d - N_a}{2}\right)^2 + n_i^2}\).</p>
 
@@ -155,7 +157,7 @@
 <li><b>Región extrínseca</b> (~100 a ~500 K): todos los donadores están ionizados y nᵢ todavía es mucho menor que Nd, así que n₀ ≈ Nd casi constante.</li>
 <li><b>Región intrínseca</b> (arriba de ~500 K): nᵢ crece exponencialmente, supera a Nd y el material se comporta como intrínseco; EF regresa hacia Eᵢ.</li>
 </ul>
-<p><mark>Para Si con Nd = 10¹⁵ cm⁻³, desde unos 100 K hasta unos 500 K todos los donadores están ionizados y n₀ ≈ Nd: es la región extrínseca, donde trabajan los dispositivos.</mark> Un material con Eg más grande aguanta temperaturas más altas antes de volverse intrínseco.</p>
+<p><mark>Para Si con Nd = 10¹⁵ cm⁻³, desde unos 100 K hasta unos 500 K todos los donadores están ionizados y n₀ ≈ Nd: es la región extrínseca, donde trabajan los dispositivos.</mark> Esos ~100 K son para este dopaje: con más donadores o con un donador más profundo, la ionización completa requiere más temperatura. Un material con Eg más grande aguanta temperaturas más altas antes de volverse intrínseco.</p>
 ` + figNT + R`
 <div class="trampa"><b>Trampa de examen.</b> "A 300 K la mayoría de los electrones de un Si tipo n con 10¹⁵ cm⁻³ vienen de romper enlaces Si–Si": <b>Falso</b>, nᵢ = 1.5×10¹⁰ ≪ 10¹⁵; vienen de los donadores. "Si caliento ese Si de 300 a 400 K su n₀ se duplica": <b>Falso</b>, sigue en la región extrínseca y n₀ ≈ Nd.</div>
 `,
@@ -165,7 +167,7 @@
         titulo: 'Definiciones que pregunta el profe',
         tarjetas: [
           { frente: 'Semiconductor intrínseco y extrínseco', reverso: R`Intrínseco: puro, sus portadores vienen de la generación térmica y n₀ = p₀ = nᵢ. Extrínseco: dopado; sus portadores vienen sobre todo de los dopantes ionizados.` },
-          { frente: 'Los 4 "portadores" de un extrínseco', reverso: R`Electrones y huecos (móviles) y donadores ionizados Nd⁺ y aceptores ionizados Na⁻ (fijos).` },
+          { frente: 'Las 4 especies cargadas de un extrínseco (¿cuáles son portadores?)', reverso: R`Portadores (móviles) sólo dos: electrones y huecos. Las otras dos son cargas fijas: donadores ionizados Nd⁺ y aceptores ionizados Na⁻; no conducen, pero cuentan en la neutralidad.` },
           { frente: 'Donador y aceptor en Si', reverso: R`Donador: columna V (P, As, Sb), nivel Ed justo debajo de Ec, cede un electrón. Aceptor: columna III (B, Al, Ga, In), nivel Ea justo arriba de Ev, acepta un electrón y deja un hueco.` },
           { frente: 'Dopante anfotérico', reverso: R`Puede ser donador o aceptor según la subred que ocupe. Si en GaAs: donador en sitio de Ga, aceptor en sitio de As.` },
           { frente: 'Nivel de Fermi', reverso: R`Energía a la cual la probabilidad de ocupación es exactamente 1/2, a cualquier temperatura.` },

@@ -272,3 +272,13 @@ body.con-pizarra #pizarra { display: flex; }
   .barra, #fabPizarra, #pizarra, .pasos { display: none !important; }
   body { padding: 0 !important; }
 }
+
+/* ---------- Guía del final integrada ---------- */
+.insignia-guia { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 0.78em; font-weight: 600; letter-spacing: 0; text-transform: none; vertical-align: 1px; }
+.nota-guia { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; line-height: 1.45; }
+.figura-q { margin: 10px 0 4px; max-width: 340px; }
+.figura-q svg, .figuras-ref svg { width: 100%; height: auto; display: block; }
+.figuras-ref { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 10px 0; }
+.figuras-ref figure { margin: 0; }
+.figuras-ref figcaption { text-align: center; font-size: 0.92em; margin-top: 2px; }
+.practica-guia { margin-top: 12px; }
