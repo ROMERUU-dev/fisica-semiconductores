@@ -96,11 +96,34 @@
       return;
     }
 
-    S.cargarScripts(['data/' + id + '.js', 'data/guia_' + id + '.js']).then(() => {
+    S.cargarScripts(['data/' + id + '.js', 'data/guia_' + id + '.js', 'data/videos.js']).then(() => {
       const sec = S.SECCIONES[id];
       if (!sec) { main.innerHTML = '<p>No se pudo cargar el contenido de esta sección.</p>'; return; }
       pintarSeccion(S.integrarGuia(sec), idx);
     });
+  }
+
+  // Videos de la sección: reproductor + índice de temas que salta al minuto.
+  function minSeg(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function bloqueVideos(lista) {
+    const caja = el('section', { class: 'videos' }, [
+      el('div', { class: 'chica', style: 'margin-top:14px;font-weight:700', text: lista.length > 1 ? 'VIDEOS DE ESTA SECCIÓN' : 'VIDEO DE ESTA SECCIÓN' })
+    ]);
+    lista.forEach(v => {
+      const vid = el('video', { controls: '', playsinline: '', preload: 'metadata', poster: v.poster, src: v.src,
+        onplay: () => caja.querySelectorAll('video').forEach(o => { if (o !== vid) o.pause(); }) });
+      const temas = el('ol', { class: 'temas-video' }, (v.capitulos || []).map(([t, nombre]) => el('li', {}, [
+        el('button', { type: 'button', onclick: () => { vid.currentTime = t; const p = vid.play(); if (p && p.catch) p.catch(() => {}); } }, [
+          el('span', { class: 'min', text: minSeg(t) }), ' ' + nombre
+        ])
+      ])));
+      caja.appendChild(el('div', { class: 'video-sec' }, [
+        el('h3', { text: v.titulo + (v.duracion ? ' · ' + minSeg(v.duracion) : '') }),
+        vid,
+        temas
+      ]));
+    });
+    return caja;
   }
 
   function pintarSeccion(sec, idx) {
@@ -138,6 +161,8 @@
 
     // --- Lectura
     const L = vistas.lectura;
+    const videos = S.VIDEOS[sec.id];
+    if (videos && videos.length) L.appendChild(bloqueVideos(videos));
     if (sec.objetivos && sec.objetivos.length) {
       L.appendChild(el('div', { class: 'chica', style: 'margin-top:14px;font-weight:700', text: 'AL TERMINAR PODRÁS' }));
       L.appendChild(el('ul', { class: 'objetivos' }, sec.objetivos.map(o => el('li', { html: o }))));

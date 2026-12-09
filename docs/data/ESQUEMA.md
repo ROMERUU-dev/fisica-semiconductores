@@ -172,3 +172,25 @@ otra cosa). El motor las mezcla solo; no son una sección aparte:
 
 Preguntas de Miller con figura: `figura: { planos: [{ v: [[x,y,z], …], color: '#f59e0b', nombre: 'A', en: [x,y,z] /* dónde va la letra, opcional */ }], marcas: [{ p: [x,y,z], t: '½', dx, dy }] }`
 (coordenadas en fracciones de a; origen atrás-abajo-izquierda, x hacia el lector, y a la derecha, z arriba).
+
+## registrarVideos(id, lista) — videos de cada sección
+
+`docs/data/videos.js` registra los videos que explican el capítulo del libro
+(teoría y ejemplos resueltos, narrados). Salen arriba de la lectura, con un
+índice de temas que salta al minuto. Los archivos van en `docs/videos/`.
+
+```js
+registrarVideos('s02', [
+  { src: 'videos/cap1_parte2.mp4', poster: 'videos/cap1_parte2.jpg', duracion: 352.3,
+    titulo: 'Capítulo 1, parte 2 de 3: crecimiento de cristales (§1.3)',
+    capitulos: [[0, '1.3.1 Del cuarzo al silicio'], [82.5, '1.3.2 El método Czochralski']] }
+]);
+```
+
+- `capitulos`: `[segundos desde el inicio de ESE archivo, nombre]`, en orden.
+- Cada archivo en H.264 + AAC con `-movflags +faststart` (Safari del iPad) y
+  **menos de 100 MB**, que es lo más que acepta GitHub; mejor ~30 MB partiendo el
+  capítulo por secciones. Póster = un cuadro del video en JPEG.
+- El service worker no guarda videos (se ven sólo con internet).
+- `node tools/validar.js` revisa que existan, que pesen menos de 95 MB y que los
+  temas vayan en orden dentro de la duración.

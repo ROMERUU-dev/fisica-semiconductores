@@ -11,6 +11,9 @@ Streetman y Banerjee, *Solid State Electronic Devices*, 7ª ed. Material de estu
   Cada una trae una lectura con lo importante subrayado y recuadros de *trampas de examen*,
   actividades (tarjetas, ejemplos paso a paso, cálculos, relacionar, ordenar, dibujar) y un test.
   Con **80 %** en el test se desbloquea la siguiente sección.
+- **Videos por capítulo** arriba de la lectura de cada sección: la teoría y los ejemplos del libro
+  resueltos paso a paso, con un índice de temas que salta al minuto (por ahora el capítulo 1, en las
+  secciones 1 y 2). Necesitan internet; lo demás funciona sin conexión.
 - **Dos ordinarios** al final: uno de **falso o verdadero** (50 afirmaciones al azar de un banco de 101)
   y uno **escrito** (abiertas autocalificadas, opción múltiple, V/F y cálculos).
 - **Pizarra para Apple Pencil** en todas las páginas: presión, rechazo de palma (el lápiz dibuja y el
@@ -27,6 +30,8 @@ docs/                 sitio publicado con GitHub Pages (rama main, carpeta /docs
   seccion.html?s=s01  lectura · actividades · test de cada sección
   final.html?f=vf     ordinario de falso o verdadero (f=normal para el escrito)
   data/sNN.js         contenido de cada sección (ver data/ESQUEMA.md)
+  data/videos.js      videos de cada sección y sus temas por minuto
+  videos/             los videos (H.264, menos de 100 MB cada uno) y sus pósters
   data/final_*.js     bancos de los ordinarios
   assets/             motor (core, quiz, actividades, pizarra, páginas) y estilos
 tools/validar.js      revisa estructura y respuestas de todos los bancos: `node tools/validar.js`

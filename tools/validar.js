@@ -7,6 +7,8 @@ const S = {}, F = {}, G = {};
 global.registrarSeccion = o => { S[o.id] = o; };
 global.registrarFinal = (k, o) => { F[k] = o; };
 global.registrarGuia = (id, o) => { G[id] = o; };
+const V = {};
+global.registrarVideos = (id, lista) => { V[id] = lista; };
 let errores = 0;
 const err = (donde, msg) => { errores++; console.log('  ✗ ' + donde + ': ' + msg); };
 
@@ -75,6 +77,27 @@ for (const k of ['vf', 'normal']) {
   console.log(`final_${k}: ${JSON.stringify(c)} | vf ${ver}V/${vf.length - ver}F | seleccion ${JSON.stringify(f.seleccion)} | temas ${JSON.stringify(temas)}`);
   for (const t in f.seleccion) if ((c[t] || 0) < f.seleccion[t]) err('final_' + k, 'pocas de tipo ' + t);
   f.banco.forEach((q, i) => revisarPregunta(q, 'final_' + k + '[' + i + ']', true));
+}
+// Videos: el archivo existe, cabe en GitHub (< 100 MB) y los temas van en orden dentro de su duración.
+for (const id in V) {
+  if (!IDS.includes(id)) err('videos', 'sección desconocida ' + id);
+  V[id].forEach((v, i) => {
+    const d = 'videos ' + id + '[' + i + ']';
+    if (!v.titulo) err(d, 'sin titulo');
+    [v.src, v.poster].forEach(r => {
+      if (!r) return err(d, 'falta src o poster');
+      const f = path.join(__dirname, '..', 'docs', r);
+      if (!fs.existsSync(f)) return err(d, 'no existe ' + r);
+      if (fs.statSync(f).size >= 95e6) err(d, r + ' pasa de 95 MB (GitHub rechaza > 100 MB)');
+    });
+    let prev = -1;
+    (v.capitulos || []).forEach(([t, n]) => {
+      if (!(t > prev)) err(d, 'tema fuera de orden: ' + n);
+      if (v.duracion && t >= v.duracion) err(d, 'tema después del final: ' + n);
+      prev = t;
+    });
+  });
+  console.log(`videos ${id}: ${V[id].map(v => v.src.split('/').pop() + ' (' + (v.capitulos || []).length + ' temas)').join(', ')}`);
 }
 console.log(errores ? `\n${errores} problemas` : '\nTodo en orden');
 process.exit(errores ? 1 : 0);

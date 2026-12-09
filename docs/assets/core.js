@@ -24,6 +24,8 @@
   window.registrarSeccion = function (obj) { SECCIONES[obj.id] = obj; };
   window.registrarFinal = function (clave, obj) { FINALES[clave] = obj; };
   window.registrarGuia = function (id, obj) { GUIA[id] = obj; };
+  const VIDEOS = {};  // videos de cada sección (data/videos.js)
+  window.registrarVideos = function (id, lista) { VIDEOS[id] = lista; };
 
   // Mezcla la guía en la sección: test (lo que se califica solo), actividades y una práctica completa.
   function integrarGuia(sec) {
@@ -266,7 +268,7 @@
   }
 
   window.Semis = {
-    MAPA, SECCIONES, FINALES, GUIA, integrarGuia, guiaParaFinal, cubo, leer, guardar, modificar, aprobada, desbloqueada, todasAprobadas, finalesDesbloqueados,
+    MAPA, SECCIONES, FINALES, GUIA, VIDEOS, integrarGuia, guiaParaFinal, cubo, leer, guardar, modificar, aprobada, desbloqueada, todasAprobadas, finalesDesbloqueados,
     modoLibre, registrarIntento, registrarFinalIntento, $, $$, el, barajar, pct, fecha, mate, param, cargarScripts,
     evaluar, numeroDe, cerca, formatoNum, CONSTANTES
   };

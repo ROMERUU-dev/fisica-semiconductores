@@ -282,3 +282,15 @@ body.con-pizarra #pizarra { display: flex; }
 .figuras-ref figure { margin: 0; }
 .figuras-ref figcaption { text-align: center; font-size: 0.92em; margin-top: 2px; }
 .practica-guia { margin-top: 12px; }
+
+/* ---------- Videos de la sección ---------- */
+.videos { margin: 6px 0 18px; }
+.video-sec { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px 8px; margin: 10px 0 14px; box-shadow: var(--sombra); }
+.video-sec h3 { margin: 0 0 10px; font-size: 1.02rem; color: var(--azul); }
+.video-sec video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+.temas-video { list-style: none; margin: 10px 0 4px; padding: 0; columns: 2 18em; column-gap: 18px; }
+.temas-video li { break-inside: avoid; }
+.temas-video button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 5px 6px; cursor: pointer; font-size: .95rem; line-height: 1.35; }
+.temas-video button:active { background: var(--azul-2); }
+@media (hover: hover) { .temas-video button:hover { background: var(--azul-2); } }
+.temas-video .min { display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--azul); font-weight: 700; }
