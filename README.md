@@ -14,6 +14,9 @@ Streetman y Banerjee, *Solid State Electronic Devices*, 7ª ed. Material de estu
 - **Videos por capítulo** arriba de la lectura de cada sección: la teoría y los ejemplos del libro
   resueltos paso a paso, con un índice de temas que salta al minuto (por ahora el capítulo 1, en las
   secciones 1 y 2). Necesitan internet; lo demás funciona sin conexión.
+- **Práctica de diseño inverso de un diodo** (`diodo.html`): tres ejercicios y el original del examen, de
+  la corriente y el voltaje a I₀, pₙ, nₚ, los dopajes, las longitudes de difusión, W y Cⱼ, con revisión,
+  pista y respuesta en cada paso, un esquema de la unión que se llena solo y problemas al azar.
 - **Dos ordinarios** al final: uno de **falso o verdadero** (50 afirmaciones al azar de un banco de 101)
   y uno **escrito** (abiertas autocalificadas, opción múltiple, V/F y cálculos).
 - **Pizarra para Apple Pencil** en todas las páginas: presión, rechazo de palma (el lápiz dibuja y el
@@ -29,6 +32,7 @@ docs/                 sitio publicado con GitHub Pages (rama main, carpeta /docs
   index.html          portal con el avance
   seccion.html?s=s01  lectura · actividades · test de cada sección
   final.html?f=vf     ordinario de falso o verdadero (f=normal para el escrito)
+  diodo.html?e=1      práctica de diseño inverso de un diodo (e=1, 2, 3, examen o azar)
   data/sNN.js         contenido de cada sección (ver data/ESQUEMA.md)
   data/videos.js      videos de cada sección y sus temas por minuto
   videos/             los videos (H.264, menos de 100 MB cada uno) y sus pósters

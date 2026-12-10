@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Semis">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbfaf7">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="assets/app.css">
+<title>Diseño inverso de un diodo · Física de Semiconductores</title>
+<style>
+/* Práctica de diseño inverso de un diodo: los pasos a la izquierda y, fijos a la derecha,
+   el esquema de la unión y la ficha del diodo, que se llenan conforme se resuelve. */
+.dio{--bg:#fff;--ink:var(--tinta);--mut:var(--tinta-2);--line:var(--borde);--card:#f4f2ec;--p:#b8322a;--n:var(--azul);--pt:var(--rojo-2);--nt:var(--azul-2);--ok:var(--verde);--bad:var(--rojo)}
+.dio *{min-width:0}
+.dio h1{margin:.3em 0 .2em}
+.dio h2{font-size:1.15rem;margin:0 0 6px}
+.dio .lead{color:var(--mut);max-width:68ch;margin:0}
+.dio .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.dio .bar .lab{color:var(--mut);font-size:14px;margin-right:2px}
+.dio button,.dio a.eb{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.dio button:hover,.dio a.eb:hover{border-color:var(--mut)}
+.dio button:focus-visible,.dio input:focus-visible,.dio a.eb:focus-visible{outline:2px solid var(--n);outline-offset:2px}
+.dio button.on,.dio a.eb.on,.dio button.main{background:var(--azul);color:#fff;border-color:var(--azul)}
+.dio button.main{font-weight:600}
+.dio .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
+@media(min-width:980px){.dio .grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.dio .side{position:sticky;top:64px;align-self:start}}
+.dio .sheet{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--card)}
+.dio .sheet p{margin:0 0 8px}
+.dio .sheet .k{color:var(--mut);font-size:14px}
+.dio .note{font-size:14px;color:var(--mut)}
+.dio .fig{position:relative;height:300px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.dio .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.dio svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:var(--sans)}
+.dio .ds{margin-top:14px;border-top:2px solid var(--ink)}
+.dio .ds table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dio .ds td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.dio .ds td:last-child{text-align:right;white-space:nowrap}
+.dio .ds .nil{color:var(--mut)}
+.dio .prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.dio .prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.dio .stage{margin:26px 0 6px;font-weight:700;font-size:18px}
+.dio .step{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--bg)}
+.dio .step.ok{border-color:var(--ok)}
+.dio .step.shown{border-color:var(--mut);border-style:dashed}
+.dio .step .q{margin:0 0 10px}
+.dio .step .num{display:inline-block;min-width:1.8em;font-weight:700;color:var(--mut)}
+.dio .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dio .row input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:13em;font-variant-numeric:tabular-nums}
+.dio .unit{color:var(--mut);white-space:nowrap}
+.dio .hint{margin:10px 0 0;padding:10px 12px;background:var(--card);border-radius:8px;font-size:15px}
+.dio .fb{margin:8px 0 0;font-size:15px}
+.dio .fb.ok{color:var(--ok)}
+.dio .fb.bad{color:var(--bad)}
+.dio .scroll{overflow-x:auto}
+.dio .sol table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.dio .sol td,.dio .sol th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.dio .sol td:nth-child(3){text-align:right;white-space:nowrap}
+.dio details{margin-top:12px}
+.dio summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.dio .mu{position:relative;height:260px}
+.dio .mu>svg{position:absolute;inset:0;width:100%;height:100%}
+.dio .legend{display:flex;gap:16px;font-size:14px;color:var(--mut)}
+.dio .sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+@media(max-width:600px){.dio .row input{width:100%}.dio .fig{height:260px}}
+@media(prefers-reduced-motion:reduce){.dio .prog i{transition:none}}
+</style>
+</head>
+<body>
+<header class="barra"><a class="volver" href="index.html">‹ Portal</a><span class="titulo">Diseño inverso de un diodo</span></header>
+<main class="contenedor ancho dio">
+  <h1>Diseño inverso de un diodo</h1>
+  <p class="lead">Te dan cómo debe comportarse el diodo y tú despejas cómo está hecho. Resuelve cada paso en papel o en la pizarra (✎), escribe el número y revísalo. Se aceptan formatos como 1.74e-13, 1.74×10^-13 o 1.74x10⁻¹³.</p>
+  <div class="bar">
+    <a class="eb" data-e="1" href="diodo.html?e=1">Ejercicio 1</a>
+    <a class="eb" data-e="2" href="diodo.html?e=2">Ejercicio 2</a>
+    <a class="eb" data-e="3" href="diodo.html?e=3">Ejercicio 3</a>
+    <a class="eb" data-e="examen" href="diodo.html?e=examen">Original del examen</a>
+    <a class="eb" data-e="azar" href="diodo.html?e=azar">Uno al azar</a>
+  </div>
+  <div class="bar">
+    <span class="lab">Movilidad</span>
+    <button id="b-mt" data-act="mt">Tabla: 1350 y 480</button>
+    <button id="b-mg" data-act="mg">Gráfica según dopaje</button>
+  </div>
+  <div class="bar" id="examopts"></div>
+  <div class="grid">
+  <section>
+    <div class="sheet" id="statement"></div>
+    <div id="mugraph"></div>
+    <div id="steps"></div>
+    <details class="sol" id="sol"><summary>Solución completa de este problema</summary><div class="scroll" id="soltab"></div></details>
+    <p class="row" style="margin-top:16px"><button data-act="reset">Borrar mis respuestas</button></p>
+  </section>
+  <aside class="side">
+    <div class="fig" id="fig" aria-label="Esquema de la unión p-n"><svg id="jsvg"></svg></div>
+    <p class="note" style="margin:6px 0 0">Esquema sin escala, salvo las longitudes de difusión, que sí guardan su proporción entre ellas. Arriba se ve el exceso de minoritarios en directa.</p>
+    <div class="ds">
+      <div class="row" style="justify-content:space-between;margin-top:8px"><h2>Ficha del diodo</h2><span class="note" id="progtxt"></span></div>
+      <div class="prog"><i id="progbar"></i></div>
+      <table id="dstab"></table>
+    </div>
+  </aside>
+  </div>
+</main>
+<script src="assets/core.js"></script>
+<script src="assets/pizarra.js"></script>
+<script>
+{
+const q=1.6e-19, ni=1.5e10, VT=0.0259, eps=11.8*8.85e-14;
+const muFit={n:N=>65+1265/(1+Math.pow(N/8.5e16,0.72)), p:N=>47.7+447.3/(1+Math.pow(N/6.3e16,0.76))};
+const muTab={n:()=>1350, p:()=>480};
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function fmt(x,d){d=d||3;if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<=3){return String(+x.toPrecision(d));}let m=x/Math.pow(10,e);let ms=m.toFixed(d-1);if(+ms>=10){m/=10;ms=m.toFixed(d-1);return ms+'×10'+String(e+1).split('').map(c=>SUP[c]).join('');}return ms+'×10'+String(e).split('').map(c=>SUP[c]).join('');}
+function parseNum(s){if(s==null)return NaN;s=String(s).trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');const sp={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>sp[c]);let m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*·X]10\^?\(?([+-]?\d+)\)?)$/);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);m=s.match(/^10\^?\(?([+-]?\d+)\)?$/);if(m)return Math.pow(10,+m[1]);if(!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return Number(s);}
+
+function solve(P,mode){
+  const mu=mode==='g'?muFit:muTab;
+  const ex=Math.exp(P.V/VT)-1, I0=P.I/ex, K=q*P.A*ni*ni;
+  const I0p=P.fp*I0, I0n=(1-P.fp)*I0;
+  const side=(c,tau,target)=>{let lo=1e10,hi=1e21;for(let i=0;i<200;i++){const m=Math.sqrt(lo*hi);const D=VT*mu[c](m);if(K*Math.sqrt(D/tau)/m>target)lo=m;else hi=m;}const N=Math.sqrt(lo*hi),u=mu[c](N),D=VT*u;return {N,mu:u,D,L:Math.sqrt(D*tau)};};
+  const p=side('p',P.tp,I0p), n=side('n',P.tn,I0n), Nd=p.N, Na=n.N;
+  const V0=VT*Math.log(Na*Nd/(ni*ni));
+  const Wf=v=>Math.sqrt(2*eps*(V0-v)/q*(1/Na+1/Nd));
+  const W0=Wf(0), xn=W0*Na/(Na+Nd), xp=W0*Nd/(Na+Nd), Cj=eps*P.A/W0, WV=P.V<V0?Wf(P.V):NaN;
+  const pn=ni*ni/Nd, np=ni*ni/Na, dp=pn*ex, dn=np*ex, Ip=I0p*ex, Qp=P.tp*Ip;
+  return {ex,I0,K,I0p,I0n,mup:p.mu,Dp:p.D,Lp:p.L,pn,Nd,mun:n.mu,Dn:n.D,Ln:n.L,np,Na,V0,W0,xn,xp,Cj,WV,dp,dn,Ip,Qp};
+}
+
+function inj(r,N){return 'Es el '+(100*r).toFixed(r<0.01?1:0)+' % de '+N+'. '+(r<0.1?'La inyección baja se cumple con holgura.':r<0.5?'Todavía vale la inyección baja, aunque sin mucha holgura.':'Ya es inyección alta: la ecuación ideal deja de valer en este punto y el diodo real daría menos corriente.');}
+
+function steps(P,S,mode){
+  const g=mode==='g', pc=Math.round(P.fp*100), nc=100-pc;
+  const iter=(N,c)=>'La movilidad depende de '+N+', que todavía no conoces. Supón '+N+' ≈ 10¹⁵ a 10¹⁶, lee μ<sub>'+c+'</sub> en la gráfica, termina el dopaje y vuelve a leer μ con ese valor. Converge en una o dos vueltas.';
+  const qA='Con A = '+P.A+' cm², qA = '+fmt(q*P.A)+' C·cm².';
+  return [
+   {st:'Del punto de operación a I₀ y su reparto'},
+   {id:'I0',unit:'A',v:S.I0,t:'Corriente de saturación I<sub>0</sub> para que el diodo conduzca '+fmt(P.I)+' A con '+P.V+' V.',h:'I<sub>0</sub> = I / (e<sup>V/(kT/q)</sup> − 1) = '+fmt(P.I)+' / (e<sup>'+P.V+'/0.0259</sup> − 1). La exponencial vale '+fmt(S.ex+1)+'.',x:()=>'Comparada con el máximo: '+fmt(S.I0)+' A '+(S.I0<=P.I0max?'≤ ':'> ')+fmt(P.I0max)+' A, así que '+(S.I0<=P.I0max?'cumple.':'no cumple.')},
+   {id:'I0p',unit:'A',v:S.I0p,t:'Parte de I<sub>0</sub> que llevan los huecos inyectados al lado n (I<sub>0p</sub>), el '+pc+' %.',h:'I<sub>0p</sub> = '+(pc/100)+' × I<sub>0</sub>.'},
+   {id:'I0n',unit:'A',v:S.I0n,t:'Parte que llevan los electrones inyectados al lado p (I<sub>0n</sub>), el '+nc+' %.',h:'I<sub>0n</sub> = I<sub>0</sub> − I<sub>0p</sub> = '+(nc/100)+' × I<sub>0</sub>.'},
+   {st:'Lado n: los huecos fijan N<sub>d</sub>'},
+   {id:'Dp',unit:'cm²/s',v:S.Dp,g,t:'Coeficiente de difusión de los huecos en el lado n (D<sub>p</sub>).',h:g?iter('N<sub>d</sub>','p'):'Relación de Einstein: D<sub>p</sub> = (kT/q)·μ<sub>p</sub> = 0.0259 × 480.'},
+   {id:'Lp',unit:'cm',v:S.Lp,g,t:'Longitud de difusión de los huecos L<sub>p</sub>, con τ<sub>p</sub> = '+fmt(P.tp*1e6)+' µs.',h:'L<sub>p</sub> = √(D<sub>p</sub> · τ<sub>p</sub>), con τ en segundos para que salga en cm.'},
+   {id:'pn',unit:'cm⁻³',v:S.pn,g,t:'Huecos en equilibrio en el lado n (p<sub>n</sub>), los minoritarios de ese lado.',h:'La corriente de huecos se escribe I<sub>0p</sub> = qA·(D<sub>p</sub>/L<sub>p</sub>)·p<sub>n</sub>. Despeja: p<sub>n</sub> = I<sub>0p</sub>·L<sub>p</sub> / (qA·D<sub>p</sub>). '+qA},
+   {id:'Nd',unit:'cm⁻³',v:S.Nd,g,t:'Dopaje del lado n (N<sub>d</sub>).',h:'Ley de acción de masas: n<sub>n</sub>·p<sub>n</sub> = n<sub>i</sub>², y en el lado n hay tantos electrones como donadores (n<sub>n</sub> ≈ N<sub>d</sub>). Entonces N<sub>d</sub> = n<sub>i</sub>² / p<sub>n</sub>.'},
+   {st:'Lado p: los electrones fijan N<sub>a</sub>'},
+   {id:'Dn',unit:'cm²/s',v:S.Dn,g,t:'Coeficiente de difusión de los electrones en el lado p (D<sub>n</sub>).',h:g?iter('N<sub>a</sub>','n'):'Relación de Einstein: D<sub>n</sub> = (kT/q)·μ<sub>n</sub> = 0.0259 × 1350.'},
+   {id:'Ln',unit:'cm',v:S.Ln,g,t:'Longitud de difusión de los electrones L<sub>n</sub>, con τ<sub>n</sub> = '+fmt(P.tn*1e6)+' µs.',h:'L<sub>n</sub> = √(D<sub>n</sub> · τ<sub>n</sub>).'},
+   {id:'np',unit:'cm⁻³',v:S.np,g,t:'Electrones en equilibrio en el lado p (n<sub>p</sub>), los minoritarios de ese lado.',h:'I<sub>0n</sub> = qA·(D<sub>n</sub>/L<sub>n</sub>)·n<sub>p</sub>, así que n<sub>p</sub> = I<sub>0n</sub>·L<sub>n</sub> / (qA·D<sub>n</sub>). '+qA},
+   {id:'Na',unit:'cm⁻³',v:S.Na,g,t:'Dopaje del lado p (N<sub>a</sub>).',h:'N<sub>a</sub> = n<sub>i</sub>² / n<sub>p</sub>, porque en el lado p hay tantos huecos como aceptores.',x:()=>'El lado con menos dopaje es el '+(S.Nd<S.Na?'n':'p')+': ahí los minoritarios abundan más y por eso ese lado se lleva la mayor parte de I<sub>0</sub>.'},
+   {st:'El resto del diodo'},
+   {id:'V0',unit:'V',v:S.V0,g,t:'Potencial de contacto V<sub>0</sub>.',h:'V<sub>0</sub> = (kT/q)·ln(N<sub>a</sub>N<sub>d</sub> / n<sub>i</sub>²).',x:g?null:()=>'Dato curioso: con movilidades de tabla, N<sub>a</sub>N<sub>d</sub> sale igual aunque inviertas el reparto o los τ, así que V<sub>0</sub> no cambia entre las variantes.'},
+   {id:'W0',unit:'cm',v:S.W0,g,t:'Ancho de la zona de agotamiento sin polarizar, W(0 V).',h:'W = √[ 2ε(V<sub>0</sub> − V)/q · (1/N<sub>a</sub> + 1/N<sub>d</sub>) ], con ε = 11.8 × 8.85×10⁻¹⁴ F/cm y V = 0.'},
+   {id:'xn',unit:'cm',v:S.xn,g,t:'Parte de W que cae en el lado n (x<sub>n0</sub>), a 0 V.',h:'La carga es igual en los dos lados: x<sub>p0</sub>N<sub>a</sub> = x<sub>n0</sub>N<sub>d</sub>, así que x<sub>n0</sub> = W · N<sub>a</sub> / (N<sub>a</sub> + N<sub>d</sub>).'},
+   {id:'xp',unit:'cm',v:S.xp,g,t:'Parte de W que cae en el lado p (x<sub>p0</sub>), a 0 V.',h:'x<sub>p0</sub> = W · N<sub>d</sub> / (N<sub>a</sub> + N<sub>d</sub>), o W − x<sub>n0</sub>.',x:()=>'W se mete más en el lado '+(S.Nd<S.Na?'n':'p')+', el menos dopado.'},
+   {id:'Cj',unit:'F',v:S.Cj,g,t:'Capacitancia de unión a 0 V, C<sub>j</sub>.',h:'C<sub>j</sub> = εA / W.'},
+   {id:'WV',unit:'cm',v:S.WV,g,t:'Ancho W a '+P.V+' V en directa.',h:'La misma fórmula de W con V<sub>0</sub> − '+P.V+' V. En directa W se encoge.'},
+   {id:'dp',unit:'cm⁻³',v:S.dp,g,t:'Exceso de huecos en el borde del lado n a '+P.V+' V (δp).',h:'δp = p<sub>n</sub> · (e<sup>V/(kT/q)</sup> − 1). Compáralo con N<sub>d</sub> para ver si vale la inyección baja.',x:()=>inj(S.dp/S.Nd,'N<sub>d</sub>')},
+   {id:'dn',unit:'cm⁻³',v:S.dn,g,t:'Exceso de electrones en el borde del lado p a '+P.V+' V (δn).',h:'δn = n<sub>p</sub> · (e<sup>V/(kT/q)</sup> − 1). Compáralo con N<sub>a</sub>.',x:()=>inj(S.dn/S.Na,'N<sub>a</sub>')},
+   {id:'Qp',unit:'C',v:S.Qp,g,t:'Carga de huecos almacenada en el lado n a '+P.V+' V.',h:'Q<sub>p</sub> = τ<sub>p</sub> · I<sub>p</sub>. La corriente de huecos es el '+pc+' % de '+fmt(P.I)+' A, o sea I<sub>0p</sub> · (e<sup>V/(kT/q)</sup> − 1).'}
+  ];
+}
+
+const EXAM={fp:0.8,taus:'a'};
+function examProblem(){return {src:'exam',A:0.005,I:2e-3,V:0.6,I0max:0.25e-12,fp:EXAM.fp,tn:EXAM.taus==='a'?1e-6:5e-6,tp:EXAM.taus==='a'?5e-6:1e-6};}
+function nice(x){const e=Math.floor(Math.log10(x)),m=x/Math.pow(10,e);return +(m.toFixed(1))*Math.pow(10,e);}
+function randomProblem(mode){
+  const pick=a=>a[Math.floor(Math.random()*a.length)], mu=mode==='g'?muFit:muTab;
+  for(let k=0;k<100;k++){
+    const P={src:'rand',A:pick([0.001,0.002,0.005,0.01]),V:pick([0.55,0.6,0.65]),fp:pick([0.6,0.7,0.75,0.8,0.9,0.1,0.25,0.3,0.4]),tn:pick([0.5e-6,1e-6,2e-6,5e-6,10e-6]),tp:pick([0.5e-6,1e-6,2e-6,5e-6,10e-6])};
+    const Ndt=Math.pow(10,14.7+Math.random()*1.6), K=q*P.A*ni*ni, Dp=VT*mu.p(Ndt);
+    const I0=K*Math.sqrt(Dp/P.tp)/Ndt/P.fp;
+    P.I=nice(I0*(Math.exp(P.V/VT)-1));
+    if(P.I<1e-5||P.I>0.2)continue;
+    const S=solve(P,mode);
+    if(!(S.Na>3e14&&S.Na<1e17&&S.Nd>3e14&&S.Nd<1e17))continue;
+    if(!(S.V0>P.V+0.04)||S.dp/S.Nd>1||S.dn/S.Na>1)continue;
+    P.I0max=nice(S.I0*(1.2+Math.random()*0.6));
+    return P;
+  }
+  return examProblem();
+}
+
+const EJ={
+  '1':{src:'fijo',n:1,A:0.002,I:0.5e-3,V:0.6,I0max:0.1e-12,fp:0.9,tn:1e-6,tp:1e-6},
+  '2':{src:'fijo',n:2,A:0.005,I:1e-3,V:0.6,I0max:0.1e-12,fp:0.25,tn:5e-6,tp:2e-6},
+  '3':{src:'fijo',n:3,A:0.01,I:0.5e-3,V:0.55,I0max:0.5e-12,fp:0.7,tn:2e-6,tp:2e-6}
+};
+let E=new URLSearchParams(location.search).get('e')||'1';
+if(!EJ[E]&&E!=='examen'&&E!=='azar')E='1';
+const KEY='semis.diodo.'+E;
+let state={mode:'t',ans:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans&&s.mode)state=s;}catch(e){}
+if(E==='examen'){EXAM.fp=state.fp||0.8;EXAM.taus=state.taus||'a';}
+state.prob=EJ[E]?Object.assign({},EJ[E]):E==='examen'?examProblem():(state.prob&&state.prob.fp?state.prob:randomProblem(state.mode));
+function save(){if(E==='examen'){state.fp=EXAM.fp;state.taus=EXAM.taus;}try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+const $=id=>document.getElementById(id);
+function unitStr(u){return u;}
+function A(x,u){return fmt(x)+' '+u;}
+
+function renderStatement(){
+  const P=state.prob, pc=Math.round(P.fp*100), nc=100-pc;
+  const amb=P.src==='exam'?'<p class="note">Datos del examen tal como los recordamos. El reparto 80/20 está confirmado; cuál portador lleva el 80 % y cuál τ es cuál siguen siendo supuestos: cámbialos arriba.</p>':P.src==='fijo'?'<p class="note">Ejercicio '+P.n+' de 3, del mismo tipo que el del examen. Hazlo en papel o en la pizarra (✎) y revisa cada paso.</p>':'<p class="note">Problema generado al azar con números del mismo tipo que el del examen.</p>';
+  $('statement').innerHTML='<h2>'+(P.src==='exam'?'Original del examen':P.src==='fijo'?'Ejercicio '+P.n:'Problema al azar')+'</h2><p>Diseña un diodo de silicio a 300 K con área A = '+P.A+' cm². Debe conducir <b>I = '+A(P.I,'A')+'</b> con <b>V = '+P.V+' V</b> en directa, su corriente de saturación no puede pasar de <b>'+A(P.I0max,'A')+'</b>, y el <b>'+pc+' %</b> de la corriente debe ser de huecos inyectados al lado n (el '+nc+' % restante, de electrones inyectados al lado p). Tiempos de vida: τ<sub>n</sub> = '+fmt(P.tn*1e6)+' µs, τ<sub>p</sub> = '+fmt(P.tp*1e6)+' µs. Diodo largo e ideal. Encuentra N<sub>a</sub>, N<sub>d</sub> y lo demás.</p><p class="k">Constantes: q = 1.6×10⁻¹⁹ C, n<sub>i</sub> = 1.5×10¹⁰ cm⁻³, kT/q = 0.0259 V, ε = 11.8 × 8.85×10⁻¹⁴ F/cm. '+(state.mode==='g'?'Movilidades de la gráfica de μ contra dopaje.':'Movilidades de la tabla: μ<sub>n</sub> = 1350 y μ<sub>p</sub> = 480 cm²/V·s.')+'</p>'+amb;
+  document.querySelectorAll('a.eb').forEach(a=>a.classList.toggle('on',a.dataset.e===E));
+  $('b-mt').classList.toggle('on',state.mode==='t');$('b-mg').classList.toggle('on',state.mode==='g');
+  const on=c=>c?' class="on"':'';
+  $('examopts').innerHTML=P.src==='exam'?'<span class="lab">Reparto</span><button data-act="fp-80"'+on(EXAM.fp===0.8)+'>Huecos 80 %, electrones 20 %</button><button data-act="fp-20"'+on(EXAM.fp===0.2)+'>Huecos 20 %, electrones 80 %</button><span class="lab" style="margin-left:10px">Vidas</span><button data-act="ta-a"'+on(EXAM.taus==='a')+'>τn 1 µs, τp 5 µs</button><button data-act="ta-b"'+on(EXAM.taus==='b')+'>τn 5 µs, τp 1 µs</button>':P.src==='rand'?'<button data-act="otro">Otro problema al azar</button>':'';
+}
+
+function tol(s){return state.mode==='g'&&s.g?0.12:0.04;}
+function renderSteps(){
+  const P=state.prob, S=solve(P,state.mode), L=steps(P,S,state.mode);let i=0;
+  $('steps').innerHTML=L.map(s=>{
+    if(s.st)return '<div class="stage">'+s.st+'</div>';
+    i++;const a=state.ans[s.id]||{};const cls=a.ok?'ok':a.shown?'shown':'';
+    let body;
+    if(s.choice){body='<div class="opt">'+s.choice.map(o=>{let c='';if(a.pick===o.k)c=o.k===s.v?'ok':'bad';return '<button data-act="pick" data-id="'+s.id+'" data-k="'+o.k+'" class="'+c+'">'+o.t+'</button>';}).join('')+'</div>';}
+    else{body='<div class="row"><input id="in-'+s.id+'" inputmode="decimal" autocomplete="off" value="'+(a.raw?String(a.raw).replace(/[&<>"']/g,''):'')+'" aria-label="Respuesta"><span class="unit">'+s.unit+'</span><button class="main" data-act="chk" data-id="'+s.id+'">Revisar</button></div>';}
+    let fb='';
+    if(a.ok)fb='<p class="fb ok">Correcto: '+(s.choice?s.choice.find(o=>o.k===s.v).t:A(s.v,s.unit))+(s.x?'. '+s.x():'')+'</p>';
+    else if(a.shown)fb='<p class="fb">Respuesta: '+(s.choice?s.choice.find(o=>o.k===s.v).t:A(s.v,s.unit))+(s.x?'. '+s.x():'')+'</p>';
+    else if(a.bad)fb='<p class="fb bad">'+a.bad+'</p>';
+    return '<div class="step '+cls+'"><p class="q"><span class="num">'+i+'</span>'+s.t+'</p>'+body+fb+'<div class="row" style="margin-top:8px"><button data-act="hint" data-id="'+s.id+'">'+(a.hint?'Ocultar pista':'Pista')+'</button><button data-act="show" data-id="'+s.id+'">Ver respuesta</button></div>'+(a.hint?'<p class="hint">'+s.h+'</p>':'')+'</div>';
+  }).join('');
+  const real=L.filter(s=>!s.st), done=real.filter(s=>(state.ans[s.id]||{}).ok).length, seen=real.filter(s=>(state.ans[s.id]||{}).shown&&!(state.ans[s.id]||{}).ok).length;
+  $('progtxt').textContent=done+' de '+real.length+' bien'+(seen?', '+seen+' vistas':'');
+  $('progbar').style.width=(100*done/real.length)+'%';
+  $('soltab').innerHTML='<table><thead><tr><th>#</th><th>Cantidad</th><th>Valor</th></tr></thead><tbody>'+real.map((s,k)=>'<tr><td>'+(k+1)+'</td><td>'+s.t.replace(/<\/?b>/g,'')+'</td><td>'+A(s.v,s.unit)+'</td></tr>').join('')+'</tbody></table>';
+}
+
+function known(id){const a=state.ans[id]||{};return a.ok||a.shown;}
+function renderSheet(){
+  const S=solve(state.prob,state.mode);
+  const row=(lab,id,val,u)=>'<tr><td>'+lab+'</td><td>'+(known(id)?A(val,u):'<span class="nil">?</span>')+'</td></tr>';
+  $('dstab').innerHTML=[row('I<sub>0</sub>','I0',S.I0,'A'),row('I<sub>0p</sub>','I0p',S.I0p,'A'),row('I<sub>0n</sub>','I0n',S.I0n,'A'),row('N<sub>a</sub>','Na',S.Na,'cm⁻³'),row('N<sub>d</sub>','Nd',S.Nd,'cm⁻³'),row('p<sub>n</sub>','pn',S.pn,'cm⁻³'),row('n<sub>p</sub>','np',S.np,'cm⁻³'),row('D<sub>n</sub>','Dn',S.Dn,'cm²/s'),row('D<sub>p</sub>','Dp',S.Dp,'cm²/s'),row('L<sub>n</sub>','Ln',S.Ln,'cm'),row('L<sub>p</sub>','Lp',S.Lp,'cm'),row('V<sub>0</sub>','V0',S.V0,'V'),row('W a 0 V','W0',S.W0,'cm'),row('C<sub>j</sub> a 0 V','Cj',S.Cj,'F')].join('');
+}
+
+const svg=$('jsvg');
+function drawJ(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const S=solve(state.prob,state.mode);
+  const m=16,cx=W/2,wd=Math.max(18,W*0.05),by=H-92,bh=40,top=34;
+  const half=cx-wd/2-m, sc=half/(3.0*Math.max(S.Ln,S.Lp));
+  const amax=by-top-14, Nlo=Math.min(S.Na,S.Nd), aN=Math.max(3,amax*Nlo/S.Na), aP=Math.max(3,amax*Nlo/S.Nd);
+  const curve=(right,L,amp)=>{let d='';const x0=right?cx+wd/2:cx-wd/2;for(let k=0;k<=60;k++){const dx=half*k/60;const x=right?x0+dx:x0-dx;const y=by-amp*Math.exp(-(dx/sc)/L);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d;};
+  const Lx=(right,L)=>right?cx+wd/2+L*sc:cx-wd/2-L*sc;
+  const um=(id,v)=>known(id)?fmt(v*1e4)+' µm':'?';
+  let s='';
+  s+='<rect x="'+m+'" y="'+by+'" width="'+(cx-wd/2-m)+'" height="'+bh+'" fill="var(--pt)" stroke="var(--p)"/>';
+  s+='<rect x="'+(cx+wd/2)+'" y="'+by+'" width="'+(W-m-cx-wd/2)+'" height="'+bh+'" fill="var(--nt)" stroke="var(--n)"/>';
+  s+='<rect x="'+(cx-wd/2)+'" y="'+by+'" width="'+wd+'" height="'+bh+'" fill="var(--bg)" stroke="var(--mut)" stroke-dasharray="3 3"/>';
+  s+='<text x="'+(m+12)+'" y="'+(by+27)+'" font-size="18" font-weight="700" fill="var(--p)">p</text>';
+  s+='<text x="'+(W-m-12)+'" y="'+(by+27)+'" font-size="18" font-weight="700" fill="var(--n)" text-anchor="end">n</text>';
+  s+='<path d="'+curve(false,S.Ln,aN)+'" fill="none" stroke="var(--p)" stroke-width="3"/>';
+  s+='<path d="'+curve(true,S.Lp,aP)+'" fill="none" stroke="var(--n)" stroke-width="3"/>';
+  [[false,S.Ln,'Ln','Ln','var(--p)'],[true,S.Lp,'Lp','Lp','var(--n)']].forEach(([r,L,id,nm,c])=>{const x=Lx(r,L);if(x<m||x>W-m)return;s+='<line x1="'+x+'" y1="'+(top+18)+'" x2="'+x+'" y2="'+by+'" stroke="'+c+'" stroke-dasharray="4 4"/>';s+='<text x="'+x+'" y="'+(top+12)+'" font-size="14" fill="'+c+'" text-anchor="middle">'+nm+' = '+um(id,L)+'</text>';});
+  const dlab=(right,L,amp,txt,c)=>{const dx=1.15*L*sc;s+='<text x="'+(right?cx+wd/2+dx+6:cx-wd/2-dx-6)+'" y="'+(by-amp*Math.exp(-1.15)-8)+'" font-size="14" fill="'+c+'" text-anchor="'+(right?'start':'end')+'">'+txt+'</text>';};
+  dlab(false,S.Ln,aN,'δn(x)','var(--p)');dlab(true,S.Lp,aP,'δp(x)','var(--n)');
+  s+='<text x="'+m+'" y="'+(by+bh+20)+'" font-size="14" fill="var(--ink)">Na = '+(known('Na')?fmt(S.Na):'?')+' cm⁻³</text>';
+  s+='<text x="'+(W-m)+'" y="'+(by+bh+20)+'" font-size="14" fill="var(--ink)" text-anchor="end">Nd = '+(known('Nd')?fmt(S.Nd):'?')+' cm⁻³</text>';
+  s+='<text x="'+cx+'" y="'+(by+bh+42)+'" font-size="14" fill="var(--mut)" text-anchor="middle">W(0 V) = '+(known('W0')?fmt(S.W0*1e4)+' µm':'?')+'</text>';
+  svg.innerHTML=s;
+}
+const roJ=new ResizeObserver(drawJ);roJ.observe(svg);
+
+let muShown=null, roM=null;
+function renderMu(){
+  if(muShown===state.mode)return;muShown=state.mode;
+  if(roM){roM.disconnect();roM=null;}
+  if(state.mode!=='g'){$('mugraph').innerHTML='';return;}
+  $('mugraph').innerHTML='<details open><summary>Gráfica de movilidad en Si a 300 K</summary><div class="legend"><span><i class="sw" style="background:var(--n)"></i>μ<sub>n</sub>, electrones</span><span><i class="sw" style="background:var(--p)"></i>μ<sub>p</sub>, huecos</span></div><div class="mu"><svg id="musvg"></svg></div><p class="note">Ajuste de Caughey y Thomas, que reproduce la curva de la figura 3-23 del Streetman dentro de unos pocos por ciento.</p></details>';
+  const ms=$('musvg');
+  const draw=()=>{const W=ms.clientWidth,H=ms.clientHeight;if(!W)return;const l=46,r=12,t=10,b=34;const X=N=>l+(Math.log10(N)-14)/5*(W-l-r),Y=u=>H-b-u/1400*(H-t-b);let s='';
+    for(let e=14;e<=19;e++){for(let k=1;k<10;k++){const N=k*Math.pow(10,e);if(N>1e19)break;s+='<line x1="'+X(N)+'" x2="'+X(N)+'" y1="'+t+'" y2="'+(H-b)+'" stroke="var(--line)" stroke-width="'+(k===1?1:.5)+'"/>';}s+='<text x="'+X(Math.pow(10,e))+'" y="'+(H-b+18)+'" font-size="13" fill="var(--mut)" text-anchor="middle">10'+String(e).split('').map(c=>SUP[c]).join('')+'</text>';}
+    for(let u=0;u<=1400;u+=200){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(u)+'" y2="'+Y(u)+'" stroke="var(--line)" stroke-width=".5"/>';if(W>=520||u%400===0)s+='<text x="'+(l-6)+'" y="'+(Y(u)+4)+'" font-size="13" fill="var(--mut)" text-anchor="end">'+u+'</text>';}
+    ['n','p'].forEach(c=>{let d='';for(let k=0;k<=100;k++){const N=Math.pow(10,14+5*k/100);d+=(k?'L':'M')+X(N).toFixed(1)+' '+Y(muFit[c](N)).toFixed(1);}s+='<path d="'+d+'" fill="none" stroke="var(--'+c+')" stroke-width="2.5"/>';});
+    s+='<text x="'+(W-r)+'" y="'+(H-4)+'" font-size="13" fill="var(--mut)" text-anchor="end">dopaje total (cm⁻³)</text>';ms.innerHTML=s;};
+  roM=new ResizeObserver(draw);roM.observe(ms);
+}
+
+function renderAll(){renderStatement();renderMu();renderSteps();renderSheet();drawJ();save();}
+
+function check(id){
+  const P=state.prob,S=solve(P,state.mode),s=steps(P,S,state.mode).find(x=>x.id===id);const inp=$('in-'+id);if(!s||!inp)return;
+  const raw=inp.value,v=parseNum(raw),a=state.ans[id]||(state.ans[id]={});a.raw=raw;
+  if(!isFinite(v)){a.bad='No entendí el número. Escríbelo como 1.74e-13 o 1.74×10^-13.';a.ok=false;}
+  else{const e=Math.abs(v-s.v)/Math.abs(s.v);if(e<=tol(s)){a.ok=true;a.bad='';}else{a.ok=false;const r=v/s.v;let why='';if(Math.abs(Math.log10(Math.abs(r))-Math.round(Math.log10(Math.abs(r))))<0.02&&Math.round(Math.log10(Math.abs(r)))!==0)why=' Estás desfasado por una potencia de diez: revisa unidades (cm contra m, µs contra s).';a.bad='Todavía no: tu valor se aleja '+(100*e>999?'mucho':(100*e).toFixed(0)+' %')+' del correcto.'+why;}}
+  renderAll();const nx=$('in-'+id);if(nx&&!a.ok)nx.focus();
+}
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('.dio [data-act]');if(!b)return;const act=b.dataset.act,id=b.dataset.id;
+  if(act==='otro'){state.prob=randomProblem(state.mode);state.ans={};}
+  else if(act==='mt'||act==='mg'){const nm=act==='mt'?'t':'g';if(nm!==state.mode){state.mode=nm;state.ans={};if(E==='azar')state.prob=randomProblem(nm);}}
+  else if(act.startsWith('fp-')){EXAM.fp=+act.slice(3)/100;state.prob=examProblem();state.ans={};}
+  else if(act.startsWith('ta-')){EXAM.taus=act.slice(3);state.prob=examProblem();state.ans={};}
+  else if(act==='reset'){state.ans={};}
+  else if(act==='chk'){check(id);return;}
+  else if(act==='hint'){const a=state.ans[id]||(state.ans[id]={});a.hint=!a.hint;}
+  else if(act==='show'){const a=state.ans[id]||(state.ans[id]={});a.shown=true;}
+  renderAll();
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.closest&&ev.target.closest('.dio')&&ev.target.id&&ev.target.id.startsWith('in-')){ev.preventDefault();check(ev.target.id.slice(3));}});
+
+renderAll();
+}
+</script>
+</body>
+</html>
