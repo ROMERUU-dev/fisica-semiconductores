@@ -54,6 +54,15 @@
 .dio .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dio .row input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:13em;font-variant-numeric:tabular-nums}
 .dio .unit{color:var(--mut);white-space:nowrap}
+.dio .why{margin:0 0 10px;padding:10px 12px;background:var(--azul-2);border-radius:8px;font-size:15px;color:var(--ink)}
+.dio .frm{margin:0 0 12px;font-size:16px}
+.dio .frm .lab{color:var(--mut);font-size:14px;margin-right:6px}
+.dio .step.cur{border-color:var(--azul);border-width:2px}
+.dio .step.done{padding:10px 16px;margin:6px 0}
+.dio .step.done .q{margin:0}
+.dio .step.done .fb{margin-top:4px}
+.dio .rest{color:var(--mut);font-size:14px;margin:8px 0 0}
+.dio .fin{font-weight:600;margin-top:14px}
 .dio .hint{margin:10px 0 0;padding:10px 12px;background:var(--card);border-radius:8px;font-size:15px}
 .dio .fb{margin:8px 0 0;font-size:15px}
 .dio .fb.ok{color:var(--ok)}
@@ -76,7 +85,7 @@
 <header class="barra"><a class="volver" href="index.html">‹ Portal</a><span class="titulo">Diseño inverso de un diodo</span></header>
 <main class="contenedor ancho dio">
   <h1>Diseño inverso de un diodo</h1>
-  <p class="lead">Te dan cómo debe comportarse el diodo y tú despejas cómo está hecho. Resuelve cada paso en papel o en la pizarra (✎), escribe el número y revísalo. Se aceptan formatos como 1.74e-13, 1.74×10^-13 o 1.74x10⁻¹³.</p>
+  <p class="lead">Te dan cómo debe comportarse el diodo y tú despejas cómo está hecho. En modo guiado vas un paso a la vez: te dice qué se hace y por qué, te da la fórmula y, si la necesitas, la sustitución con los números. Resuelve en papel o en la pizarra (✎), escribe el número y revísalo. Se aceptan formatos como 1.74e-13, 1.74×10^-13 o 1.74x10⁻¹³.</p>
   <div class="bar">
     <a class="eb" data-e="1" href="diodo.html?e=1">Ejercicio 1</a>
     <a class="eb" data-e="2" href="diodo.html?e=2">Ejercicio 2</a>
@@ -88,6 +97,11 @@
     <span class="lab">Movilidad</span>
     <button id="b-mt" data-act="mt">Tabla: 1350 y 480</button>
     <button id="b-mg" data-act="mg">Gráfica según dopaje</button>
+  </div>
+  <div class="bar">
+    <span class="lab">Modo</span>
+    <button id="b-g1" data-act="gd-1">Guiado, un paso a la vez</button>
+    <button id="b-g0" data-act="gd-0">Libre, todos los pasos</button>
   </div>
   <div class="bar" id="examopts"></div>
   <div class="grid">
@@ -167,6 +181,34 @@ function steps(P,S,mode){
   ];
 }
 
+function guia(P,S,mode){
+  const g=mode==='g', pc=Math.round(P.fp*100), nc=100-pc, qA=fmt(q*P.A), ep='1.044×10⁻¹²';
+  const mu=(c,v,N)=>g?'0.0259 × μ<sub>'+c+'</sub>. La movilidad depende de '+N+', que todavía no tienes; con el '+N+' final la gráfica da μ<sub>'+c+'</sub> ≈ '+Math.round(v)+' cm²/V·s, así que '+'D<sub>'+c+'</sub> = 0.0259 × '+Math.round(v)+'. En papel: supón un '+N+', calcula y vuelve a leer μ.':'0.0259 × '+(c==='p'?480:1350);
+  const Wsub=v=>'W = √[ 2 × '+ep+' × ('+fmt(S.V0)+(v?' − '+v:'')+') / 1.6×10⁻¹⁹ × (1/'+fmt(S.Na)+' + 1/'+fmt(S.Nd)+') ], con ε = 11.8 × 8.85×10⁻¹⁴ = '+ep+' F/cm.';
+  return {
+   I0:{w:'Todo empieza en la ecuación del diodo, I = I<sub>0</sub>(e<sup>V/(kT/q)</sup> − 1). Te dan I y V del punto de operación, así que lo único que falta es I<sub>0</sub>.',f:'I<sub>0</sub> = I / (e<sup>V/(kT/q)</sup> − 1)',s:'I<sub>0</sub> = '+fmt(P.I)+' / (e<sup>'+P.V+'/0.0259</sup> − 1) = '+fmt(P.I)+' / '+fmt(S.ex)},
+   I0p:{w:'I<sub>0</sub> tiene dos partes: los huecos que el lado p inyecta al n (I<sub>0p</sub>) y los electrones que el n inyecta al p (I<sub>0n</sub>). El enunciado dice qué porcentaje lleva cada una.',f:'I<sub>0p</sub> = (fracción de huecos) × I<sub>0</sub>',s:'I<sub>0p</sub> = '+(pc/100)+' × '+fmt(S.I0)},
+   I0n:{w:'Lo que no llevan los huecos lo llevan los electrones.',f:'I<sub>0n</sub> = I<sub>0</sub> − I<sub>0p</sub>',s:'I<sub>0n</sub> = '+fmt(S.I0)+' − '+fmt(S.I0p)+', que es lo mismo que '+(nc/100)+' × '+fmt(S.I0)},
+   Dp:{w:'Empiezas por el lado n. Para pasar de I<sub>0p</sub> al dopaje necesitas saber qué tan rápido se difunden los huecos ahí. La relación de Einstein convierte la movilidad en coeficiente de difusión.',f:'D<sub>p</sub> = (kT/q) · μ<sub>p</sub>',s:'D<sub>p</sub> = '+mu('p',S.mup,'N<sub>d</sub>')},
+   Lp:{w:'La longitud de difusión es cuánto avanza en promedio un hueco dentro del lado n antes de recombinarse. Crece si se difunde rápido y si vive mucho.',f:'L<sub>p</sub> = √(D<sub>p</sub> · τ<sub>p</sub>)',s:'L<sub>p</sub> = √('+fmt(S.Dp)+' × '+fmt(P.tp)+'). El τ va en segundos para que L salga en cm.'},
+   pn:{w:'La corriente de huecos es proporcional a cuántos huecos hay en equilibrio en el lado n: I<sub>0p</sub> = qA·(D<sub>p</sub>/L<sub>p</sub>)·p<sub>n</sub>. Ya tienes todo menos p<sub>n</sub>.',f:'p<sub>n</sub> = I<sub>0p</sub> · L<sub>p</sub> / (qA · D<sub>p</sub>)',s:'p<sub>n</sub> = '+fmt(S.I0p)+' × '+fmt(S.Lp)+' / ('+qA+' × '+fmt(S.Dp)+'), con qA = 1.6×10⁻¹⁹ × '+P.A+' = '+qA+'.'},
+   Nd:{w:'En el lado n casi todos los electrones vienen de los donadores (n<sub>n</sub> ≈ N<sub>d</sub>), y la ley de acción de masas amarra mayoritarios con minoritarios: n<sub>n</sub>·p<sub>n</sub> = n<sub>i</sub>².',f:'N<sub>d</sub> = n<sub>i</sub>² / p<sub>n</sub>',s:'N<sub>d</sub> = (1.5×10¹⁰)² / '+fmt(S.pn)+' = 2.25×10²⁰ / '+fmt(S.pn)},
+   Dn:{w:'Ahora el lado p, con el mismo camino pero para los electrones. Ojo: los electrones se difunden casi tres veces más rápido que los huecos.',f:'D<sub>n</sub> = (kT/q) · μ<sub>n</sub>',s:'D<sub>n</sub> = '+mu('n',S.mun,'N<sub>a</sub>')},
+   Ln:{w:'Cuánto avanza un electrón dentro del lado p antes de recombinarse.',f:'L<sub>n</sub> = √(D<sub>n</sub> · τ<sub>n</sub>)',s:'L<sub>n</sub> = √('+fmt(S.Dn)+' × '+fmt(P.tn)+')'},
+   np:{w:'Igual que con los huecos: I<sub>0n</sub> = qA·(D<sub>n</sub>/L<sub>n</sub>)·n<sub>p</sub>, y despejas los electrones de equilibrio en el lado p.',f:'n<sub>p</sub> = I<sub>0n</sub> · L<sub>n</sub> / (qA · D<sub>n</sub>)',s:'n<sub>p</sub> = '+fmt(S.I0n)+' × '+fmt(S.Ln)+' / ('+qA+' × '+fmt(S.Dn)+')'},
+   Na:{w:'En el lado p hay tantos huecos como aceptores (p<sub>p</sub> ≈ N<sub>a</sub>), y otra vez p<sub>p</sub>·n<sub>p</sub> = n<sub>i</sub>².',f:'N<sub>a</sub> = n<sub>i</sub>² / n<sub>p</sub>',s:'N<sub>a</sub> = 2.25×10²⁰ / '+fmt(S.np)},
+   V0:{w:'Con los dos dopajes ya puedes describir la unión. El potencial de contacto es la diferencia entre los niveles de Fermi de los dos lados antes de juntarlos.',f:'V<sub>0</sub> = (kT/q) · ln(N<sub>a</sub>N<sub>d</sub> / n<sub>i</sub>²)',s:'V<sub>0</sub> = 0.0259 × ln('+fmt(S.Na)+' × '+fmt(S.Nd)+' / 2.25×10²⁰)'},
+   W0:{w:'La zona de agotamiento es la franja sin portadores libres alrededor de la unión. Crece con V<sub>0</sub> y es más ancha mientras menos dopado esté el lado más ligero.',f:'W = √[ 2ε(V<sub>0</sub> − V)/q · (1/N<sub>a</sub> + 1/N<sub>d</sub>) ], aquí con V = 0',s:Wsub(0)},
+   xn:{w:'La carga descubierta tiene que ser igual de los dos lados (x<sub>n0</sub>N<sub>d</sub> = x<sub>p0</sub>N<sub>a</sub>), así que W se mete más en el lado menos dopado.',f:'x<sub>n0</sub> = W · N<sub>a</sub> / (N<sub>a</sub> + N<sub>d</sub>)',s:'x<sub>n0</sub> = '+fmt(S.W0)+' × '+fmt(S.Na)+' / ('+fmt(S.Na)+' + '+fmt(S.Nd)+')'},
+   xp:{w:'Lo que queda de W cae del lado p.',f:'x<sub>p0</sub> = W · N<sub>d</sub> / (N<sub>a</sub> + N<sub>d</sub>) = W − x<sub>n0</sub>',s:'x<sub>p0</sub> = '+fmt(S.W0)+' − '+fmt(S.xn)},
+   Cj:{w:'La zona de agotamiento se porta como un capacitor de placas paralelas: las placas son las orillas de W y el dieléctrico es el silicio.',f:'C<sub>j</sub> = εA / W',s:'C<sub>j</sub> = '+ep+' × '+P.A+' / '+fmt(S.W0)},
+   WV:{w:'En directa el voltaje aplicado se resta de V<sub>0</sub>: la barrera baja y la zona de agotamiento se encoge.',f:'W = √[ 2ε(V<sub>0</sub> − V)/q · (1/N<sub>a</sub> + 1/N<sub>d</sub>) ], ahora con V = '+P.V+' V',s:Wsub(P.V)},
+   dp:{w:'En directa, en la orilla de la zona de agotamiento los minoritarios se multiplican por e<sup>V/(kT/q)</sup>. El exceso es lo que se suma al valor de equilibrio. Sirve para revisar la inyección baja: δp tiene que quedar muy por debajo de N<sub>d</sub>.',f:'δp = p<sub>n</sub> · (e<sup>V/(kT/q)</sup> − 1)',s:'δp = '+fmt(S.pn)+' × '+fmt(S.ex)},
+   dn:{w:'Lo mismo del lado p con los electrones; δn se compara con N<sub>a</sub>.',f:'δn = n<sub>p</sub> · (e<sup>V/(kT/q)</sup> − 1)',s:'δn = '+fmt(S.np)+' × '+fmt(S.ex)},
+   Qp:{w:'Los huecos inyectados forman una carga guardada en el lado n. Cada hueco vive τ<sub>p</sub> en promedio, así que la carga es la corriente de huecos por su tiempo de vida.',f:'Q<sub>p</sub> = τ<sub>p</sub> · I<sub>p</sub>, con I<sub>p</sub> = I<sub>0p</sub> · (e<sup>V/(kT/q)</sup> − 1)',s:'I<sub>p</sub> = '+fmt(S.I0p)+' × '+fmt(S.ex)+' = '+fmt(S.Ip)+' A (el '+pc+' % de '+fmt(P.I)+' A), así que Q<sub>p</sub> = '+fmt(P.tp)+' × '+fmt(S.Ip)}
+  };
+}
+
 const EXAM={fp:0.8,taus:'a'};
 function examProblem(){return {src:'exam',A:0.005,I:2e-3,V:0.6,I0max:0.25e-12,fp:EXAM.fp,tn:EXAM.taus==='a'?1e-6:5e-6,tp:EXAM.taus==='a'?5e-6:1e-6};}
 function nice(x){const e=Math.floor(Math.log10(x)),m=x/Math.pow(10,e);return +(m.toFixed(1))*Math.pow(10,e);}
@@ -197,6 +239,7 @@ if(!EJ[E]&&E!=='examen'&&E!=='azar')E='1';
 const KEY='semis.diodo.'+E;
 let state={mode:'t',ans:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans&&s.mode)state=s;}catch(e){}
+if(state.guided===undefined)state.guided=E!=='examen';
 if(E==='examen'){EXAM.fp=state.fp||0.8;EXAM.taus=state.taus||'a';}
 state.prob=EJ[E]?Object.assign({},EJ[E]):E==='examen'?examProblem():(state.prob&&state.prob.fp?state.prob:randomProblem(state.mode));
 function save(){if(E==='examen'){state.fp=EXAM.fp;state.taus=EXAM.taus;}try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
@@ -210,6 +253,7 @@ function renderStatement(){
   const amb=P.src==='exam'?'<p class="note">Datos del examen tal como los recordamos. El reparto 80/20 está confirmado; cuál portador lleva el 80 % y cuál τ es cuál siguen siendo supuestos: cámbialos arriba.</p>':P.src==='fijo'?'<p class="note">Ejercicio '+P.n+' de 3, del mismo tipo que el del examen. Hazlo en papel o en la pizarra (✎) y revisa cada paso.</p>':'<p class="note">Problema generado al azar con números del mismo tipo que el del examen.</p>';
   $('statement').innerHTML='<h2>'+(P.src==='exam'?'Original del examen':P.src==='fijo'?'Ejercicio '+P.n:'Problema al azar')+'</h2><p>Diseña un diodo de silicio a 300 K con área A = '+P.A+' cm². Debe conducir <b>I = '+A(P.I,'A')+'</b> con <b>V = '+P.V+' V</b> en directa, su corriente de saturación no puede pasar de <b>'+A(P.I0max,'A')+'</b>, y el <b>'+pc+' %</b> de la corriente debe ser de huecos inyectados al lado n (el '+nc+' % restante, de electrones inyectados al lado p). Tiempos de vida: τ<sub>n</sub> = '+fmt(P.tn*1e6)+' µs, τ<sub>p</sub> = '+fmt(P.tp*1e6)+' µs. Diodo largo e ideal. Encuentra N<sub>a</sub>, N<sub>d</sub> y lo demás.</p><p class="k">Constantes: q = 1.6×10⁻¹⁹ C, n<sub>i</sub> = 1.5×10¹⁰ cm⁻³, kT/q = 0.0259 V, ε = 11.8 × 8.85×10⁻¹⁴ F/cm. '+(state.mode==='g'?'Movilidades de la gráfica de μ contra dopaje.':'Movilidades de la tabla: μ<sub>n</sub> = 1350 y μ<sub>p</sub> = 480 cm²/V·s.')+'</p>'+amb;
   document.querySelectorAll('a.eb').forEach(a=>a.classList.toggle('on',a.dataset.e===E));
+  $('b-g1').classList.toggle('on',!!state.guided);$('b-g0').classList.toggle('on',!state.guided);
   $('b-mt').classList.toggle('on',state.mode==='t');$('b-mg').classList.toggle('on',state.mode==='g');
   const on=c=>c?' class="on"':'';
   $('examopts').innerHTML=P.src==='exam'?'<span class="lab">Reparto</span><button data-act="fp-80"'+on(EXAM.fp===0.8)+'>Huecos 80 %, electrones 20 %</button><button data-act="fp-20"'+on(EXAM.fp===0.2)+'>Huecos 20 %, electrones 80 %</button><span class="lab" style="margin-left:10px">Vidas</span><button data-act="ta-a"'+on(EXAM.taus==='a')+'>τn 1 µs, τp 5 µs</button><button data-act="ta-b"'+on(EXAM.taus==='b')+'>τn 5 µs, τp 1 µs</button>':P.src==='rand'?'<button data-act="otro">Otro problema al azar</button>':'';
@@ -217,24 +261,36 @@ function renderStatement(){
 
 function tol(s){return state.mode==='g'&&s.g?0.12:0.04;}
 function renderSteps(){
-  const P=state.prob, S=solve(P,state.mode), L=steps(P,S,state.mode);let i=0;
-  $('steps').innerHTML=L.map(s=>{
-    if(s.st)return '<div class="stage">'+s.st+'</div>';
-    i++;const a=state.ans[s.id]||{};const cls=a.ok?'ok':a.shown?'shown':'';
-    let body;
-    if(s.choice){body='<div class="opt">'+s.choice.map(o=>{let c='';if(a.pick===o.k)c=o.k===s.v?'ok':'bad';return '<button data-act="pick" data-id="'+s.id+'" data-k="'+o.k+'" class="'+c+'">'+o.t+'</button>';}).join('')+'</div>';}
-    else{body='<div class="row"><input id="in-'+s.id+'" inputmode="decimal" autocomplete="off" value="'+(a.raw?String(a.raw).replace(/[&<>"']/g,''):'')+'" aria-label="Respuesta"><span class="unit">'+s.unit+'</span><button class="main" data-act="chk" data-id="'+s.id+'">Revisar</button></div>';}
+  const P=state.prob, S=solve(P,state.mode), L=steps(P,S,state.mode), GU=guia(P,S,state.mode), G=!!state.guided;
+  const real=L.filter(s=>!s.st), fin=id=>{const a=state.ans[id]||{};return a.ok||a.shown;};
+  const cur=G?real.findIndex(s=>!fin(s.id)):-1;
+  let i=0, html='';
+  L.forEach((s,k)=>{
+    if(s.st){const nx=real.indexOf(L.slice(k+1).find(x=>!x.st));if(!G||cur<0||nx<=cur)html+='<div class="stage">'+s.st+'</div>';return;}
+    const idx=i++;
+    if(G&&cur>=0&&idx>cur)return;
+    const a=state.ans[s.id]||{}, done=a.ok||a.shown, gu=GU[s.id];
+    const cls=(a.ok?'ok':a.shown?'shown':'')+(G&&done?' done':'')+(G&&idx===cur?' cur':'');
+    const ans=A(s.v,s.unit)+(s.x?'. '+s.x():'');
     let fb='';
-    if(a.ok)fb='<p class="fb ok">Correcto: '+(s.choice?s.choice.find(o=>o.k===s.v).t:A(s.v,s.unit))+(s.x?'. '+s.x():'')+'</p>';
-    else if(a.shown)fb='<p class="fb">Respuesta: '+(s.choice?s.choice.find(o=>o.k===s.v).t:A(s.v,s.unit))+(s.x?'. '+s.x():'')+'</p>';
+    if(a.ok)fb='<p class="fb ok">Correcto: '+ans+'</p>';
+    else if(a.shown)fb='<p class="fb">Respuesta: '+ans+'</p>';
     else if(a.bad)fb='<p class="fb bad">'+a.bad+'</p>';
-    return '<div class="step '+cls+'"><p class="q"><span class="num">'+i+'</span>'+s.t+'</p>'+body+fb+'<div class="row" style="margin-top:8px"><button data-act="hint" data-id="'+s.id+'">'+(a.hint?'Ocultar pista':'Pista')+'</button><button data-act="show" data-id="'+s.id+'">Ver respuesta</button></div>'+(a.hint?'<p class="hint">'+s.h+'</p>':'')+'</div>';
-  }).join('');
-  const real=L.filter(s=>!s.st), done=real.filter(s=>(state.ans[s.id]||{}).ok).length, seen=real.filter(s=>(state.ans[s.id]||{}).shown&&!(state.ans[s.id]||{}).ok).length;
+    const q='<p class="q"><span class="num">'+(idx+1)+'</span>'+s.t+'</p>';
+    if(G&&done){html+='<div class="step '+cls+'">'+q+fb+'</div>';return;}
+    const inp='<div class="row"><input id="in-'+s.id+'" inputmode="decimal" autocomplete="off" value="'+(a.raw?String(a.raw).replace(/[&<>"']/g,''):'')+'" aria-label="Respuesta"><span class="unit">'+s.unit+'</span><button class="main" data-act="chk" data-id="'+s.id+'">Revisar</button></div>';
+    if(G)html+='<div class="step '+cls+'">'+q+'<p class="why">'+gu.w+'</p><p class="frm"><span class="lab">Fórmula</span> '+gu.f+'</p>'+inp+fb+'<div class="row" style="margin-top:8px"><button data-act="sub" data-id="'+s.id+'">'+(a.sub?'Ocultar la sustitución':'Ver la sustitución')+'</button><button data-act="show" data-id="'+s.id+'">Ver respuesta</button></div>'+(a.sub?'<p class="hint">'+gu.s+'</p>':'')+'</div>';
+    else html+='<div class="step '+cls+'">'+q+inp+fb+'<div class="row" style="margin-top:8px"><button data-act="hint" data-id="'+s.id+'">'+(a.hint?'Ocultar pista':'Pista')+'</button><button data-act="show" data-id="'+s.id+'">Ver respuesta</button></div>'+(a.hint?'<p class="hint">'+s.h+'</p>':'')+'</div>';
+  });
+  if(G&&cur>=0){const r=real.length-1-cur;if(r>0)html+='<p class="rest">'+(r===1?'Falta un paso más.':'Faltan '+r+' pasos más.')+'</p>';}
+  if(G&&cur<0)html+='<p class="fb ok fin">Terminaste el diseño. Abre la solución completa para repasarlo de corrido, o pasa al siguiente ejercicio.</p>';
+  $('steps').innerHTML=html;
+  const done=real.filter(s=>(state.ans[s.id]||{}).ok).length, seen=real.filter(s=>(state.ans[s.id]||{}).shown&&!(state.ans[s.id]||{}).ok).length;
   $('progtxt').textContent=done+' de '+real.length+' bien'+(seen?', '+seen+' vistas':'');
   $('progbar').style.width=(100*done/real.length)+'%';
   $('soltab').innerHTML='<table><thead><tr><th>#</th><th>Cantidad</th><th>Valor</th></tr></thead><tbody>'+real.map((s,k)=>'<tr><td>'+(k+1)+'</td><td>'+s.t.replace(/<\/?b>/g,'')+'</td><td>'+A(s.v,s.unit)+'</td></tr>').join('')+'</tbody></table>';
 }
+function toCur(){if(!state.guided)return;const st=document.querySelector('.dio .step.cur')||document.querySelector('.dio .fin');if(st)st.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 
 function known(id){const a=state.ans[id]||{};return a.ok||a.shown;}
 function renderSheet(){
@@ -293,7 +349,7 @@ function check(id){
   const raw=inp.value,v=parseNum(raw),a=state.ans[id]||(state.ans[id]={});a.raw=raw;
   if(!isFinite(v)){a.bad='No entendí el número. Escríbelo como 1.74e-13 o 1.74×10^-13.';a.ok=false;}
   else{const e=Math.abs(v-s.v)/Math.abs(s.v);if(e<=tol(s)){a.ok=true;a.bad='';}else{a.ok=false;const r=v/s.v;let why='';if(Math.abs(Math.log10(Math.abs(r))-Math.round(Math.log10(Math.abs(r))))<0.02&&Math.round(Math.log10(Math.abs(r)))!==0)why=' Estás desfasado por una potencia de diez: revisa unidades (cm contra m, µs contra s).';a.bad='Todavía no: tu valor se aleja '+(100*e>999?'mucho':(100*e).toFixed(0)+' %')+' del correcto.'+why;}}
-  renderAll();const nx=$('in-'+id);if(nx&&!a.ok)nx.focus();
+  renderAll();const nx=$('in-'+id);if(nx&&!a.ok)nx.focus();if(a.ok)toCur();
 }
 
 document.addEventListener('click',ev=>{
@@ -303,10 +359,13 @@ document.addEventListener('click',ev=>{
   else if(act.startsWith('fp-')){EXAM.fp=+act.slice(3)/100;state.prob=examProblem();state.ans={};}
   else if(act.startsWith('ta-')){EXAM.taus=act.slice(3);state.prob=examProblem();state.ans={};}
   else if(act==='reset'){state.ans={};}
+  else if(act==='gd-1'||act==='gd-0'){state.guided=act==='gd-1';}
+  else if(act==='sub'){const a=state.ans[id]||(state.ans[id]={});a.sub=!a.sub;}
   else if(act==='chk'){check(id);return;}
   else if(act==='hint'){const a=state.ans[id]||(state.ans[id]={});a.hint=!a.hint;}
   else if(act==='show'){const a=state.ans[id]||(state.ans[id]={});a.shown=true;}
   renderAll();
+  if(act==='show'||act==='gd-1')toCur();
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.closest&&ev.target.closest('.dio')&&ev.target.id&&ev.target.id.startsWith('in-')){ev.preventDefault();check(ev.target.id.slice(3));}});
 

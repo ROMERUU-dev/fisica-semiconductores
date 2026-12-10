@@ -15,8 +15,8 @@ Streetman y Banerjee, *Solid State Electronic Devices*, 7ª ed. Material de estu
   resueltos paso a paso, con un índice de temas que salta al minuto (por ahora el capítulo 1, en las
   secciones 1 y 2). Necesitan internet; lo demás funciona sin conexión.
 - **Práctica de diseño inverso de un diodo** (`diodo.html`): tres ejercicios y el original del examen, de
-  la corriente y el voltaje a I₀, pₙ, nₚ, los dopajes, las longitudes de difusión, W y Cⱼ, con revisión,
-  pista y respuesta en cada paso, un esquema de la unión que se llena solo y problemas al azar.
+  la corriente y el voltaje a I₀, pₙ, nₚ, los dopajes, las longitudes de difusión, W y Cⱼ, en modo guiado
+  (un paso a la vez, con el porqué, la fórmula y la sustitución) o libre, con revisión y respuesta en cada paso, un esquema de la unión que se llena solo y problemas al azar.
 - **Dos ordinarios** al final: uno de **falso o verdadero** (50 afirmaciones al azar de un banco de 101)
   y uno **escrito** (abiertas autocalificadas, opción múltiple, V/F y cálculos).
 - **Pizarra para Apple Pencil** en todas las páginas: presión, rechazo de palma (el lápiz dibuja y el
