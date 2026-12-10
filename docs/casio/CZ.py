@@ -18,12 +18,21 @@ def ver(t,x,u=''):
   print(t+'='+('%.4g'%x)+u)
 
 NA=6.022e23
+tab={1:('B',0.8,10.81),2:('P',0.35,30.97),3:('As',0.3,74.92),4:('Sb',0.023,121.76)}
 print('CZ  Czochralski')
 print('1 Gramos para un dopaje')
 print('2 Dopaje con unos gramos')
-o=num('Opcion? ',1)
-kd=num('kd (0.3 As)? ',0.3)
-pa=num('g/mol (74.92 As)? ',74.92)
+o=int(num('Opcion? ',1))
+print('1 B   2 P   3 As')
+print('4 Sb  5 otro')
+d=int(num('Dopante (1)? ',1))
+if d in tab:
+  el,kd,pa=tab[d]
+else:
+  el='X'
+  kd=num('kd? ')
+  pa=num('g/mol? ')
+print(el+' kd='+str(kd)+' '+str(pa)+' g/mol')
 kg=num('kg Si (1)? ',1)
 rho=num('g/cm3 Si (2.33)? ',2.33)
 vol=kg*1000/rho

@@ -54,29 +54,34 @@ Qn = tn*In = 1e-6*4e-4 = 4.0e-10 C
 Ei-EF (p) = VT ln(Na/ni) = 0.376 eV
 18) rho n = 1/(q Nd mun) = 2.27 ohm cm
 rho p = 1/(q Na mup) = 0.425 ohm cm
-Czochralski del Nd: menu 3."""
+Czochralski con P y B: menu 3."""
 
-T[3]="""CZOCHRALSKI DEL Nd
-El sustrato n se crece por Czochralski con As (kd = 0.3) hasta el Nd del diseno. El lado p se hace despues por difusion o implantacion.
-Programa: DIODO lo saca al final, o CZ opcion 1 con Cs = Nd.
-kd = Cs/CL (ec. 1-6). Cs = dopaje del solido = Nd.
-1) CL = Nd/kd = 2.04e15/0.3 = 6.80e15 cm-3
-2) Vol = 1000 g/2.33 g/cm3 = 429.2 cm3
-3) N = CL*Vol = 6.80e15*429.2 = 2.92e18 atomos
-4) m = N*74.92/6.022e23 = 3.63e-4 g = 0.363 mg de As
-Si piden Na con B (kd = 0.8, 10.81 g/mol): CL = 3.83e16, N = 1.64e19, m = 2.95e-4 g.
-Si el reparto fuera al reves (Nd = 8.16e15): m As = 1.45e-3 g."""
+T[3]="""CZOCHRALSKI DEL DIODO
+Boro para el lado p (Na) y fosforo para el lado n (Nd), en 1 kg de Si.
+Programa: DIODO lo saca al final, o CZ.
+kd = Cs/CL (ec. 1-6). Cs = dopaje del solido; el fundido lleva CL = Cs/kd.
+Vol = 1000 g/2.33 g/cm3 = 429.2 cm3
+FOSFORO para Nd (kd 0.35, 30.97 g/mol):
+1) CL = Nd/kd = 2.04e15/0.35 = 5.83e15 cm-3
+2) N = CL*Vol = 5.83e15*429.2 = 2.50e18 atomos
+3) m = N*30.97/6.022e23 = 1.29e-4 g = 0.129 mg de P
+BORO para Na (kd 0.8, 10.81 g/mol):
+1) CL = Na/kd = 3.06e16/0.8 = 3.83e16 cm-3
+2) N = CL*Vol = 3.83e16*429.2 = 1.64e19 atomos
+3) m = N*10.81/6.022e23 = 2.95e-4 g = 0.295 mg de B
+Si piden As (kd 0.3, 74.92 g/mol) para el mismo Nd: m = 3.63e-4 g.
+En la practica solo el sustrato sale del lingote; el otro lado se hace despues por difusion o implantacion."""
 
 T[4]="""SI ERA AL REVES
 Con mun 1350 y mup 480, Dp = 12.43 y Dn = 34.97 siempre. V0 = 0.682 V en los cuatro casos.
 Huecos 80, tn 1, tp 5:
-Nd = 2.04e15, Na = 3.06e16, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.682 um, Cj = 76.5 pF
+Nd = 2.04e15, Na = 3.06e16, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.682 um, Cj = 76.5 pF, m P = 1.29e-4 g, m B = 2.95e-4 g
 Huecos 80, tn 5, tp 1:
-Nd = 4.56e15, Na = 1.37e16, Lp = 35.3 um, Ln = 132 um, W0 = 0.510 um, Cj = 102 pF
+Nd = 4.56e15, Na = 1.37e16, Lp = 35.3 um, Ln = 132 um, W0 = 0.510 um, Cj = 102 pF, m P = 2.88e-4 g, m B = 1.32e-4 g
 Huecos 20, tn 1, tp 5:
-Nd = 8.16e15, Na = 7.65e15, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.475 um, Cj = 110 pF
+Nd = 8.16e15, Na = 7.65e15, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.475 um, Cj = 110 pF, m P = 5.15e-4 g, m B = 7.37e-5 g
 Huecos 20, tn 5, tp 1:
-Nd = 1.83e16, Na = 3.42e15, Lp = 35.3 um, Ln = 132 um, W0 = 0.556 um, Cj = 93.9 pF
+Nd = 1.83e16, Na = 3.42e15, Lp = 35.3 um, Ln = 132 um, W0 = 0.556 um, Cj = 93.9 pF, m P = 1.15e-3 g, m B = 3.30e-5 g
 Si el enunciado no lo aclara, escribe cual supusiste y resuelvelo con DIODO."""
 
 T[5]="""DIODO AL DERECHO
@@ -134,7 +139,8 @@ raiz(F x 1x10^-6) -> G   (Ln)
 11.8 x 8.85x10^-14 -> Z   (eps)
 raiz(2 x Z x V / 1.6x10^-19 x (1/M + 1/N)) -> W   (W0)
 Z x 0.005 / W   (Cj)
-N/0.3 x 1000/2.33 x 74.92/6.022x10^23   (g de As)
+N/0.35 x 1000/2.33 x 30.97/6.022x10^23   (g de P)
+M/0.8 x 1000/2.33 x 10.81/6.022x10^23   (g de B)
 Letras con ALPHA: A-F en X,T log ln sin cos tan. G-L en a b/c, F<>D, (, ), coma, ->. M N O en 7 8 9. P Q R S T en 4 5 6 x /. U V W X Y en 1 2 3 + -. Z en 0."""
 
 T[9]="""TRAMPAS Y EXTRAS
@@ -183,7 +189,7 @@ def ver(k):
 
 while True:
   print('SOLUCIONARIO')
-  print('1Const 2Diodo 3CzNd')
+  print('1Const 2Diodo 3Cz')
   print('4Reves 5Derecho 6Luz')
   print('7Cz1-4 8Teclas 9Mas')
   s=input('Tema (0 sale)? ').strip()
