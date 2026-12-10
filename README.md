@@ -15,7 +15,8 @@ Streetman y Banerjee, *Solid State Electronic Devices*, 7ª ed. Material de estu
   resueltos paso a paso, con un índice de temas que salta al minuto (por ahora el capítulo 1, en las
   secciones 1 y 2). Necesitan internet; lo demás funciona sin conexión.
 - **Práctica de diseño inverso de un diodo** (`diodo.html`): tres ejercicios y el original del examen, de
-  la corriente y el voltaje a I₀, pₙ, nₚ, los dopajes, las longitudes de difusión, W y Cⱼ, en modo guiado
+  la corriente y el voltaje a I₀, pₙ, nₚ, los dopajes, los niveles de Fermi, W, E₀, Cⱼ y los gramos de
+  impureza por Czochralski, en modo guiado
   (un paso a la vez, con el porqué, la fórmula y la sustitución) o libre, con revisión y respuesta en cada paso, un esquema de la unión que se llena solo y problemas al azar.
 - **Dos ordinarios** al final: uno de **falso o verdadero** (50 afirmaciones al azar de un banco de 101)
   y uno **escrito** (abiertas autocalificadas, opción múltiple, V/F y cálculos).
@@ -33,6 +34,7 @@ docs/                 sitio publicado con GitHub Pages (rama main, carpeta /docs
   seccion.html?s=s01  lectura · actividades · test de cada sección
   final.html?f=vf     ordinario de falso o verdadero (f=normal para el escrito)
   diodo.html?e=1      práctica de diseño inverso de un diodo (e=1, 2, 3, examen o azar)
+  casio/               programas en Python para la Casio fx-CG50 (DIODO, CZ, FOTON y el solucionario SOLUC)
   data/sNN.js         contenido de cada sección (ver data/ESQUEMA.md)
   data/videos.js      videos de cada sección y sus temas por minuto
   videos/             los videos (H.264, menos de 100 MB cada uno) y sus pósters

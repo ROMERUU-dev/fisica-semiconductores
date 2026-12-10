@@ -104,6 +104,7 @@
     <button id="b-g0" data-act="gd-0">Libre, todos los pasos</button>
   </div>
   <div class="bar" id="examopts"></div>
+  <p class="note" style="margin:12px 0 0">Programas para la Casio fx-CG50 (se copian por USB a la raíz de la calculadora): <a href="casio/DIODO.py" download>DIODO.py</a>, <a href="casio/CZ.py" download>CZ.py</a>, <a href="casio/FOTON.py" download>FOTON.py</a> y el solucionario <a href="casio/SOLUC.py" download>SOLUC.py</a>.</p>
   <div class="grid">
   <section>
     <div class="sheet" id="statement"></div>
@@ -134,6 +135,7 @@ const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6
 function fmt(x,d){d=d||3;if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<=3){return String(+x.toPrecision(d));}let m=x/Math.pow(10,e);let ms=m.toFixed(d-1);if(+ms>=10){m/=10;ms=m.toFixed(d-1);return ms+'×10'+String(e+1).split('').map(c=>SUP[c]).join('');}return ms+'×10'+String(e).split('').map(c=>SUP[c]).join('');}
 function parseNum(s){if(s==null)return NaN;s=String(s).trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');const sp={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>sp[c]);let m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*·X]10\^?\(?([+-]?\d+)\)?)$/);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);m=s.match(/^10\^?\(?([+-]?\d+)\)?$/);if(m)return Math.pow(10,+m[1]);if(!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return Number(s);}
 
+const CZD={N:'d',el:'As',kd:0.3,pa:74.92,kg:1};
 function solve(P,mode){
   const mu=mode==='g'?muFit:muTab;
   const ex=Math.exp(P.V/VT)-1, I0=P.I/ex, K=q*P.A*ni*ni;
@@ -144,7 +146,9 @@ function solve(P,mode){
   const Wf=v=>Math.sqrt(2*eps*(V0-v)/q*(1/Na+1/Nd));
   const W0=Wf(0), xn=W0*Na/(Na+Nd), xp=W0*Nd/(Na+Nd), Cj=eps*P.A/W0, WV=P.V<V0?Wf(P.V):NaN;
   const pn=ni*ni/Nd, np=ni*ni/Na, dp=pn*ex, dn=np*ex, Ip=I0p*ex, Qp=P.tp*Ip;
-  return {ex,I0,K,I0p,I0n,mup:p.mu,Dp:p.D,Lp:p.L,pn,Nd,mun:n.mu,Dn:n.D,Ln:n.L,np,Na,V0,W0,xn,xp,Cj,WV,dp,dn,Ip,Qp};
+  const cz=P.cz||CZD, Ncz=cz.N==='a'?Na:Nd, CL=Ncz/cz.kd, vol=cz.kg*1000/2.33, Nat=CL*vol, mCz=Nat*cz.pa/6.022e23;
+  const E0=q*Nd*xn/eps, Efn=VT*Math.log(Nd/ni), Efp=VT*Math.log(Na/ni);
+  return {ex,I0,K,I0p,I0n,mup:p.mu,Dp:p.D,Lp:p.L,pn,Nd,mun:n.mu,Dn:n.D,Ln:n.L,np,Na,V0,W0,xn,xp,Cj,WV,dp,dn,Ip,Qp,cz,Ncz,CL,vol,Nat,mCz,E0,Efn,Efp};
 }
 
 function inj(r,N){return 'Es el '+(100*r).toFixed(r<0.01?1:0)+' % de '+N+'. '+(r<0.1?'La inyección baja se cumple con holgura.':r<0.5?'Todavía vale la inyección baja, aunque sin mucha holgura.':'Ya es inyección alta: la ecuación ideal deja de valer en este punto y el diodo real daría menos corriente.');}
@@ -168,11 +172,18 @@ function steps(P,S,mode){
    {id:'Ln',unit:'cm',v:S.Ln,g,t:'Longitud de difusión de los electrones L<sub>n</sub>, con τ<sub>n</sub> = '+fmt(P.tn*1e6)+' µs.',h:'L<sub>n</sub> = √(D<sub>n</sub> · τ<sub>n</sub>).'},
    {id:'np',unit:'cm⁻³',v:S.np,g,t:'Electrones en equilibrio en el lado p (n<sub>p</sub>), los minoritarios de ese lado.',h:'I<sub>0n</sub> = qA·(D<sub>n</sub>/L<sub>n</sub>)·n<sub>p</sub>, así que n<sub>p</sub> = I<sub>0n</sub>·L<sub>n</sub> / (qA·D<sub>n</sub>). '+qA},
    {id:'Na',unit:'cm⁻³',v:S.Na,g,t:'Dopaje del lado p (N<sub>a</sub>).',h:'N<sub>a</sub> = n<sub>i</sub>² / n<sub>p</sub>, porque en el lado p hay tantos huecos como aceptores.',x:()=>'El lado con menos dopaje es el '+(S.Nd<S.Na?'n':'p')+': ahí los minoritarios abundan más y por eso ese lado se lleva la mayor parte de I<sub>0</sub>.'},
+   {st:'Fabricación: Czochralski del lado '+(S.cz.N==='a'?'p':'n')},
+   {id:'CL',unit:'cm⁻³',v:S.CL,g,t:'Concentración de '+S.cz.el+' que debe tener el silicio fundido (C<sub>L</sub>) para que el lingote salga con el N<sub>'+S.cz.N+'</sub> del diseño.',h:'k<sub>d</sub> = C<sub>s</sub>/C<sub>L</sub> (ecuación 1-6), con C<sub>s</sub> = N<sub>'+S.cz.N+'</sub>, el dopaje del sólido. Entonces C<sub>L</sub> = N<sub>'+S.cz.N+'</sub>/k<sub>d</sub>.'},
+   {id:'Nat',unit:'átomos',v:S.Nat,g,t:'Átomos de '+S.cz.el+' en el fundido de '+S.cz.kg+' kg de Si.',h:'Volumen del fundido = '+(S.cz.kg*1000)+' g / 2.33 g/cm³. Átomos = C<sub>L</sub> × volumen.'},
+   {id:'mCz',unit:'g',v:S.mCz,g,t:'Gramos de '+S.cz.el+' que hay que agregar.',h:'m = átomos × '+S.cz.pa+' g/mol / 6.022×10²³ átomos/mol.',x:()=>'Son '+fmt(S.mCz*1000)+' mg.'},
    {st:'El resto del diodo'},
+   {id:'Efn',unit:'eV',v:S.Efn,g,t:'Posición del nivel de Fermi en el lado n: E<sub>F</sub> − E<sub>i</sub>.',h:'E<sub>F</sub> − E<sub>i</sub> = (kT/q)·ln(N<sub>d</sub>/n<sub>i</sub>), en eV.'},
+   {id:'Efp',unit:'eV',v:S.Efp,g,t:'Posición del nivel de Fermi en el lado p: E<sub>i</sub> − E<sub>F</sub>.',h:'E<sub>i</sub> − E<sub>F</sub> = (kT/q)·ln(N<sub>a</sub>/n<sub>i</sub>), en eV.',x:()=>'Sumado con el anterior da '+fmt(S.Efn+S.Efp)+' eV: es qV<sub>0</sub>, el paso siguiente.'},
    {id:'V0',unit:'V',v:S.V0,g,t:'Potencial de contacto V<sub>0</sub>.',h:'V<sub>0</sub> = (kT/q)·ln(N<sub>a</sub>N<sub>d</sub> / n<sub>i</sub>²).',x:g?null:()=>'Dato curioso: con movilidades de tabla, N<sub>a</sub>N<sub>d</sub> sale igual aunque inviertas el reparto o los τ, así que V<sub>0</sub> no cambia entre las variantes.'},
    {id:'W0',unit:'cm',v:S.W0,g,t:'Ancho de la zona de agotamiento sin polarizar, W(0 V).',h:'W = √[ 2ε(V<sub>0</sub> − V)/q · (1/N<sub>a</sub> + 1/N<sub>d</sub>) ], con ε = 11.8 × 8.85×10⁻¹⁴ F/cm y V = 0.'},
    {id:'xn',unit:'cm',v:S.xn,g,t:'Parte de W que cae en el lado n (x<sub>n0</sub>), a 0 V.',h:'La carga es igual en los dos lados: x<sub>p0</sub>N<sub>a</sub> = x<sub>n0</sub>N<sub>d</sub>, así que x<sub>n0</sub> = W · N<sub>a</sub> / (N<sub>a</sub> + N<sub>d</sub>).'},
    {id:'xp',unit:'cm',v:S.xp,g,t:'Parte de W que cae en el lado p (x<sub>p0</sub>), a 0 V.',h:'x<sub>p0</sub> = W · N<sub>d</sub> / (N<sub>a</sub> + N<sub>d</sub>), o W − x<sub>n0</sub>.',x:()=>'W se mete más en el lado '+(S.Nd<S.Na?'n':'p')+', el menos dopado.'},
+   {id:'E0',unit:'V/cm',v:S.E0,g,t:'Campo eléctrico máximo en la unión, E<sub>0</sub>, a 0 V.',h:'E<sub>0</sub> = q·N<sub>d</sub>·x<sub>n0</sub>/ε, que es lo mismo que q·N<sub>a</sub>·x<sub>p0</sub>/ε.'},
    {id:'Cj',unit:'F',v:S.Cj,g,t:'Capacitancia de unión a 0 V, C<sub>j</sub>.',h:'C<sub>j</sub> = εA / W.'},
    {id:'WV',unit:'cm',v:S.WV,g,t:'Ancho W a '+P.V+' V en directa.',h:'La misma fórmula de W con V<sub>0</sub> − '+P.V+' V. En directa W se encoge.'},
    {id:'dp',unit:'cm⁻³',v:S.dp,g,t:'Exceso de huecos en el borde del lado n a '+P.V+' V (δp).',h:'δp = p<sub>n</sub> · (e<sup>V/(kT/q)</sup> − 1). Compáralo con N<sub>d</sub> para ver si vale la inyección baja.',x:()=>inj(S.dp/S.Nd,'N<sub>d</sub>')},
@@ -197,6 +208,12 @@ function guia(P,S,mode){
    Ln:{w:'Cuánto avanza un electrón dentro del lado p antes de recombinarse.',f:'L<sub>n</sub> = √(D<sub>n</sub> · τ<sub>n</sub>)',s:'L<sub>n</sub> = √('+fmt(S.Dn)+' × '+fmt(P.tn)+')'},
    np:{w:'Igual que con los huecos, ahora con el segundo término de la 5-36: I<sub>0n</sub> = qA·(D<sub>n</sub>/L<sub>n</sub>)·n<sub>p</sub>, y despejas los electrones de equilibrio en el lado p.',f:'n<sub>p</sub> = I<sub>0n</sub> · L<sub>n</sub> / (qA · D<sub>n</sub>)',s:'n<sub>p</sub> = '+fmt(S.I0n)+' × '+fmt(S.Ln)+' / ('+qA+' × '+fmt(S.Dn)+')'},
    Na:{w:'En el lado p hay tantos huecos como aceptores (p<sub>p</sub> ≈ N<sub>a</sub>), y otra vez p<sub>p</sub>·n<sub>p</sub> = n<sub>i</sub>².',f:'N<sub>a</sub> = n<sub>i</sub>² / n<sub>p</sub>',s:'N<sub>a</sub> = 2.25×10²⁰ / '+fmt(S.np)},
+   CL:{w:'La oblea del lado '+(S.cz.N==='a'?'p':'n')+' sale de un lingote crecido por Czochralski. El dopaje que buscas es el del sólido (C<sub>s</sub> = N<sub>'+S.cz.N+'</sub>), y como la impureza prefiere quedarse en el líquido, el fundido necesita más: k<sub>d</sub> = C<sub>s</sub>/C<sub>L</sub>, ecuación 1-6 del libro.',f:'C<sub>L</sub> = N<sub>'+S.cz.N+'</sub> / k<sub>d</sub>',s:'C<sub>L</sub> = '+fmt(S.Ncz)+' / '+S.cz.kd},
+   Nat:{w:'Los átomos de impureza son la concentración del fundido por su volumen. El volumen sale de la masa de silicio y su densidad; la impureza es tan poca que no cambia ni el peso ni el volumen.',f:'N = C<sub>L</sub> · (masa de Si / 2.33 g/cm³)',s:'N = '+fmt(S.CL)+' × ('+(S.cz.kg*1000)+' / 2.33) = '+fmt(S.CL)+' × '+fmt(S.vol)},
+   mCz:{w:'Los átomos se pasan a moles con el número de Avogadro, y los moles a gramos con el peso atómico.',f:'m = N · (g/mol) / 6.022×10²³',s:'m = '+fmt(S.Nat)+' × '+S.cz.pa+' / 6.022×10²³'},
+   Efn:{w:'Lejos de la unión cada lado está en equilibrio. En el lado n, n = n<sub>i</sub>·e<sup>(E<sub>F</sub>−E<sub>i</sub>)/kT</sup> y n ≈ N<sub>d</sub>. Con kT/q en volts, el resultado sale directo en eV.',f:'E<sub>F</sub> − E<sub>i</sub> = (kT/q) · ln(N<sub>d</sub>/n<sub>i</sub>)',s:'E<sub>F</sub> − E<sub>i</sub> = 0.0259 × ln('+fmt(S.Nd)+' / 1.5×10¹⁰)'},
+   Efp:{w:'En el lado p el nivel de Fermi queda abajo de E<sub>i</sub>: p = n<sub>i</sub>·e<sup>(E<sub>i</sub>−E<sub>F</sub>)/kT</sup> y p ≈ N<sub>a</sub>.',f:'E<sub>i</sub> − E<sub>F</sub> = (kT/q) · ln(N<sub>a</sub>/n<sub>i</sub>)',s:'E<sub>i</sub> − E<sub>F</sub> = 0.0259 × ln('+fmt(S.Na)+' / 1.5×10¹⁰)'},
+   E0:{w:'El campo es máximo justo en la unión metalúrgica. Sale de la ley de Gauss con la carga descubierta de un solo lado.',f:'E<sub>0</sub> = q · N<sub>d</sub> · x<sub>n0</sub> / ε',s:'E<sub>0</sub> = 1.6×10⁻¹⁹ × '+fmt(S.Nd)+' × '+fmt(S.xn)+' / 1.044×10⁻¹²'},
    V0:{w:'Con los dos dopajes ya puedes describir la unión. El potencial de contacto es la diferencia entre los niveles de Fermi de los dos lados antes de juntarlos.',f:'V<sub>0</sub> = (kT/q) · ln(N<sub>a</sub>N<sub>d</sub> / n<sub>i</sub>²)',s:'V<sub>0</sub> = 0.0259 × ln('+fmt(S.Na)+' × '+fmt(S.Nd)+' / 2.25×10²⁰)'},
    W0:{w:'La zona de agotamiento es la franja sin portadores libres alrededor de la unión. Crece con V<sub>0</sub> y es más ancha mientras menos dopado esté el lado más ligero.',f:'W = √[ 2ε(V<sub>0</sub> − V)/q · (1/N<sub>a</sub> + 1/N<sub>d</sub>) ], aquí con V = 0',s:Wsub(0)},
    xn:{w:'La carga descubierta tiene que ser igual de los dos lados (x<sub>n0</sub>N<sub>d</sub> = x<sub>p0</sub>N<sub>a</sub>), así que W se mete más en el lado menos dopado.',f:'x<sub>n0</sub> = W · N<sub>a</sub> / (N<sub>a</sub> + N<sub>d</sub>)',s:'x<sub>n0</sub> = '+fmt(S.W0)+' × '+fmt(S.Na)+' / ('+fmt(S.Na)+' + '+fmt(S.Nd)+')'},
@@ -210,7 +227,7 @@ function guia(P,S,mode){
 }
 
 const EXAM={fp:0.8,taus:'a'};
-function examProblem(){return {src:'exam',A:0.005,I:2e-3,V:0.6,I0max:0.25e-12,fp:EXAM.fp,tn:EXAM.taus==='a'?1e-6:5e-6,tp:EXAM.taus==='a'?5e-6:1e-6};}
+function examProblem(){return {src:'exam',A:0.005,I:2e-3,V:0.6,I0max:0.25e-12,fp:EXAM.fp,tn:EXAM.taus==='a'?1e-6:5e-6,tp:EXAM.taus==='a'?5e-6:1e-6,cz:CZD};}
 function nice(x){const e=Math.floor(Math.log10(x)),m=x/Math.pow(10,e);return +(m.toFixed(1))*Math.pow(10,e);}
 function randomProblem(mode){
   const pick=a=>a[Math.floor(Math.random()*a.length)], mu=mode==='g'?muFit:muTab;
@@ -224,15 +241,16 @@ function randomProblem(mode){
     if(!(S.Na>3e14&&S.Na<1e17&&S.Nd>3e14&&S.Nd<1e17))continue;
     if(!(S.V0>P.V+0.04)||S.dp/S.Nd>1||S.dn/S.Na>1)continue;
     P.I0max=nice(S.I0*(1.2+Math.random()*0.6));
+    P.cz=Object.assign(S.Nd<=S.Na?Object.assign({N:'d'},pick([{el:'P',kd:0.35,pa:30.97},{el:'As',kd:0.3,pa:74.92},{el:'Sb',kd:0.023,pa:121.76}])):{N:'a',el:'B',kd:0.8,pa:10.81},{kg:pick([1,1.5,2])});
     return P;
   }
   return examProblem();
 }
 
 const EJ={
-  '1':{src:'fijo',n:1,A:0.002,I:0.5e-3,V:0.6,I0max:0.1e-12,fp:0.9,tn:1e-6,tp:1e-6},
-  '2':{src:'fijo',n:2,A:0.005,I:1e-3,V:0.6,I0max:0.1e-12,fp:0.25,tn:5e-6,tp:2e-6},
-  '3':{src:'fijo',n:3,A:0.01,I:0.5e-3,V:0.55,I0max:0.5e-12,fp:0.7,tn:2e-6,tp:2e-6}
+  '1':{src:'fijo',n:1,A:0.002,I:0.5e-3,V:0.6,I0max:0.1e-12,fp:0.9,tn:1e-6,tp:1e-6,cz:{N:'d',el:'P',kd:0.35,pa:30.97,kg:1}},
+  '2':{src:'fijo',n:2,A:0.005,I:1e-3,V:0.6,I0max:0.1e-12,fp:0.25,tn:5e-6,tp:2e-6,cz:{N:'a',el:'B',kd:0.8,pa:10.81,kg:2}},
+  '3':{src:'fijo',n:3,A:0.01,I:0.5e-3,V:0.55,I0max:0.5e-12,fp:0.7,tn:2e-6,tp:2e-6,cz:{N:'d',el:'Sb',kd:0.023,pa:121.76,kg:1}}
 };
 let E=new URLSearchParams(location.search).get('e')||'1';
 if(!EJ[E]&&E!=='examen'&&E!=='azar')E='1';
@@ -249,9 +267,10 @@ function unitStr(u){return u;}
 function A(x,u){return fmt(x)+' '+u;}
 
 function renderStatement(){
-  const P=state.prob, pc=Math.round(P.fp*100), nc=100-pc;
+  const P=state.prob, pc=Math.round(P.fp*100), nc=100-pc, cz=P.cz||CZD;
+  const czTxt='La oblea del lado '+(cz.N==='a'?'p':'n')+' se crece por Czochralski con '+cz.el+' (k<sub>d</sub> = '+cz.kd+', '+cz.pa+' g/mol): ¿cuántos gramos hay que agregar a '+cz.kg+' kg de Si para lograr el N<sub>'+cz.N+'</sub> del diseño?';
   const amb=P.src==='exam'?'<p class="note">Datos del examen reunidos con tus compañeros. No daban dopajes: había que sacarlos de la corriente inversa con las ecuaciones 5-36 y 5-37 del libro. Sí daban las movilidades, las del apéndice III (1350 y 480), y el reparto era 80/20. Falta confirmar cuál portador llevaba el 80 % y cuál τ era cuál; un apunte llega a N<sub>d</sub> ≈ 2.05×10¹⁵ y N<sub>a</sub> ≈ 3.08×10¹⁶, que es el caso de huecos 80 % con τ<sub>n</sub> = 1 µs y τ<sub>p</sub> = 5 µs.</p>':P.src==='fijo'?'<p class="note">Ejercicio '+P.n+' de 3, del mismo tipo que el del examen. Hazlo en papel o en la pizarra (✎) y revisa cada paso.</p>':'<p class="note">Problema generado al azar con números del mismo tipo que el del examen.</p>';
-  $('statement').innerHTML='<h2>'+(P.src==='exam'?'Original del examen':P.src==='fijo'?'Ejercicio '+P.n:'Problema al azar')+'</h2><p>Diseña un diodo de silicio a 300 K con área A = '+P.A+' cm². Debe conducir <b>I = '+A(P.I,'A')+'</b> con <b>V = '+P.V+' V</b> en directa, su corriente de saturación no puede pasar de <b>'+A(P.I0max,'A')+'</b>, y el <b>'+pc+' %</b> de la corriente debe ser de huecos inyectados al lado n (el '+nc+' % restante, de electrones inyectados al lado p). Tiempos de vida: τ<sub>n</sub> = '+fmt(P.tn*1e6)+' µs, τ<sub>p</sub> = '+fmt(P.tp*1e6)+' µs. Diodo largo e ideal. Encuentra N<sub>a</sub>, N<sub>d</sub> y lo demás.</p><p class="k">Constantes: q = 1.6×10⁻¹⁹ C, n<sub>i</sub> = 1.5×10¹⁰ cm⁻³, kT/q = 0.0259 V, ε = 11.8 × 8.85×10⁻¹⁴ F/cm. '+(state.mode==='g'?'Movilidades de la gráfica de μ contra dopaje.':'Movilidades de la tabla: μ<sub>n</sub> = 1350 y μ<sub>p</sub> = 480 cm²/V·s.')+'</p>'+amb;
+  $('statement').innerHTML='<h2>'+(P.src==='exam'?'Original del examen':P.src==='fijo'?'Ejercicio '+P.n:'Problema al azar')+'</h2><p>Diseña un diodo de silicio a 300 K con área A = '+P.A+' cm². Debe conducir <b>I = '+A(P.I,'A')+'</b> con <b>V = '+P.V+' V</b> en directa, su corriente de saturación no puede pasar de <b>'+A(P.I0max,'A')+'</b>, y el <b>'+pc+' %</b> de la corriente debe ser de huecos inyectados al lado n (el '+nc+' % restante, de electrones inyectados al lado p). Tiempos de vida: τ<sub>n</sub> = '+fmt(P.tn*1e6)+' µs, τ<sub>p</sub> = '+fmt(P.tp*1e6)+' µs. Diodo largo e ideal. Encuentra N<sub>a</sub>, N<sub>d</sub> y lo demás. '+czTxt+'</p><p class="k">Constantes: q = 1.6×10⁻¹⁹ C, n<sub>i</sub> = 1.5×10¹⁰ cm⁻³, kT/q = 0.0259 V, ε = 11.8 × 8.85×10⁻¹⁴ F/cm. '+(state.mode==='g'?'Movilidades de la gráfica de μ contra dopaje.':'Movilidades de la tabla: μ<sub>n</sub> = 1350 y μ<sub>p</sub> = 480 cm²/V·s.')+'</p>'+amb;
   document.querySelectorAll('a.eb').forEach(a=>a.classList.toggle('on',a.dataset.e===E));
   $('b-g1').classList.toggle('on',!!state.guided);$('b-g0').classList.toggle('on',!state.guided);
   $('b-mt').classList.toggle('on',state.mode==='t');$('b-mg').classList.toggle('on',state.mode==='g');
@@ -296,7 +315,7 @@ function known(id){const a=state.ans[id]||{};return a.ok||a.shown;}
 function renderSheet(){
   const S=solve(state.prob,state.mode);
   const row=(lab,id,val,u)=>'<tr><td>'+lab+'</td><td>'+(known(id)?A(val,u):'<span class="nil">?</span>')+'</td></tr>';
-  $('dstab').innerHTML=[row('I<sub>0</sub>','I0',S.I0,'A'),row('I<sub>0p</sub>','I0p',S.I0p,'A'),row('I<sub>0n</sub>','I0n',S.I0n,'A'),row('N<sub>a</sub>','Na',S.Na,'cm⁻³'),row('N<sub>d</sub>','Nd',S.Nd,'cm⁻³'),row('p<sub>n</sub>','pn',S.pn,'cm⁻³'),row('n<sub>p</sub>','np',S.np,'cm⁻³'),row('D<sub>n</sub>','Dn',S.Dn,'cm²/s'),row('D<sub>p</sub>','Dp',S.Dp,'cm²/s'),row('L<sub>n</sub>','Ln',S.Ln,'cm'),row('L<sub>p</sub>','Lp',S.Lp,'cm'),row('V<sub>0</sub>','V0',S.V0,'V'),row('W a 0 V','W0',S.W0,'cm'),row('C<sub>j</sub> a 0 V','Cj',S.Cj,'F')].join('');
+  $('dstab').innerHTML=[row('I<sub>0</sub>','I0',S.I0,'A'),row('I<sub>0p</sub>','I0p',S.I0p,'A'),row('I<sub>0n</sub>','I0n',S.I0n,'A'),row('N<sub>a</sub>','Na',S.Na,'cm⁻³'),row('N<sub>d</sub>','Nd',S.Nd,'cm⁻³'),row('p<sub>n</sub>','pn',S.pn,'cm⁻³'),row('n<sub>p</sub>','np',S.np,'cm⁻³'),row('D<sub>n</sub>','Dn',S.Dn,'cm²/s'),row('D<sub>p</sub>','Dp',S.Dp,'cm²/s'),row('L<sub>n</sub>','Ln',S.Ln,'cm'),row('L<sub>p</sub>','Lp',S.Lp,'cm'),row('V<sub>0</sub>','V0',S.V0,'V'),row('W a 0 V','W0',S.W0,'cm'),row('C<sub>j</sub> a 0 V','Cj',S.Cj,'F'),row('Masa de '+S.cz.el,'mCz',S.mCz,'g')].join('');
 }
 
 const svg=$('jsvg');
