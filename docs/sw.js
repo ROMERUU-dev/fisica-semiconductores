@@ -2,7 +2,7 @@
    y caché como respaldo para estudiar sin conexión; KaTeX desde caché.
    Los videos no pasan por aquí: Safari los pide por rangos (respuestas 206 que la caché
    no acepta) y guardarlos llenaría el iPad, así que los maneja el navegador directo. */
-const CACHE = 'semis-v4';
+const CACHE = 'semis-v5';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())

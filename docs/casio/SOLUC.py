@@ -11,7 +11,7 @@ kT/q = VT = 0.0259 V
 eps = 11.8*8.85e-14 = 1.044e-12 F/cm
 mun = 1350, mup = 480 cm2/Vs (apendice III)
 Dn = 34.97, Dp = 12.43 cm2/s
-qA (A=0.005) = 8e-22
+qA (A=0.05) = 8e-21
 Densidad Si = 2.33 g/cm3
 NA = 6.022e23
 hc = 1240 eV nm
@@ -20,7 +20,7 @@ g/mol: B 10.81, P 30.97, As 74.92, Sb 121.76
 Unidades: tau en s, L en cm, 1 um = 1e-4 cm, 1 pA = 1e-12 A."""
 
 T[2]="""DIODO DEL EXAMEN
-Datos: Si 300 K, A = 0.005 cm2, I = 2 mA a V = 0.6 V, I0max = 0.25 pA, Ip 80 %, In 20 %, tn = 1 us, tp = 5 us, mun = 1350, mup = 480.
+Datos: Si 300 K, A = 5e-2 cm2 (0.05), I = 2 mA a V = 0.6 V, I0max = 0.25 pA, Ip 80 %, In 20 %, tn = 1 us, tp = 5 us, mun = 1350, mup = 480.
 Programa: DIODO, opcion 1, todo con EXE.
 Ec. 5-36: I = qA(Dp pn/Lp + Dn np/Ln)(e^(V/VT)-1) = I0(e^(V/VT)-1)
 1) e^(0.6/0.0259)-1 = 1.151e10
@@ -32,28 +32,28 @@ I0n = 0.2*I0 = 3.477e-14 A
 Dn = VT*mun = 0.0259*1350 = 34.97 cm2/s
 4) Lp = sqrt(Dp*tp) = sqrt(12.43*5e-6) = 7.884e-3 cm = 78.8 um
 Ln = sqrt(Dn*tn) = sqrt(34.97*1e-6) = 5.913e-3 cm = 59.1 um
-5) pn = I0p*Lp/(qA*Dp) = 1.391e-13*7.884e-3/(8e-22*12.43) = 1.102e5 cm-3
+5) pn = I0p*Lp/(qA*Dp) = 1.391e-13*7.884e-3/(8e-21*12.43) = 1.102e4 cm-3
 OJO: aqui va Dp, no Dn.
-6) Nd = ni^2/pn = 2.25e20/1.102e5 = 2.04e15 cm-3
-7) np = I0n*Ln/(qA*Dn) = 3.477e-14*5.913e-3/(8e-22*34.97) = 7350 cm-3
-8) Na = ni^2/np = 2.25e20/7350 = 3.06e16 cm-3
+6) Nd = ni^2/pn = 2.25e20/1.102e4 = 2.04e16 cm-3
+7) np = I0n*Ln/(qA*Dn) = 3.477e-14*5.913e-3/(8e-21*34.97) = 735 cm-3
+8) Na = ni^2/np = 2.25e20/735 = 3.06e17 cm-3
 Atajo: Nd = qA ni^2 Dp/(Lp I0p), Na = qA ni^2 Dn/(Ln I0n). Con I0p e I0n, no con I0 completo.
-9) V0 = VT ln(Na Nd/ni^2) = 0.0259 ln(3.06e16*2.04e15/2.25e20) = 0.682 V
-10) W0 = sqrt(2 eps V0/q (1/Na+1/Nd)) = 6.82e-5 cm = 0.682 um
-11) xn0 = W Na/(Na+Nd) = 0.640 um
-xp0 = W Nd/(Na+Nd) = 0.043 um
-12) E0 = q Nd xn0/eps = 2.0e4 V/cm
-13) Cj = eps A/W0 = 1.044e-12*0.005/6.82e-5 = 7.65e-11 F = 76.5 pF
-14) W(0.6 V) = sqrt(2 eps (V0-0.6)/q (1/Na+1/Nd)) = 2.37e-5 cm = 0.237 um
+9) V0 = VT ln(Na Nd/ni^2) = 0.0259 ln(3.06e17*2.04e16/2.25e20) = 0.802 V
+10) W0 = sqrt(2 eps V0/q (1/Na+1/Nd)) = 2.34e-5 cm = 0.234 um
+11) xn0 = W Na/(Na+Nd) = 0.219 um
+xp0 = W Nd/(Na+Nd) = 0.015 um
+12) E0 = q Nd xn0/eps = 6.9e4 V/cm
+13) Cj = eps A/W0 = 1.044e-12*0.05/2.34e-5 = 2.23e-9 F = 2233 pF
+14) W(0.6 V) = sqrt(2 eps (V0-0.6)/q (1/Na+1/Nd)) = 1.17e-5 cm = 0.117 um
 15) A 0.6 V: Ip = 0.8*2 mA = 1.6 mA, In = 0.4 mA
-dp = pn(e^(V/VT)-1) = 1.27e15 cm-3 = 62 % de Nd: ya es inyeccion alta (comentarlo).
-dn = np(e^(V/VT)-1) = 8.46e13 = 0.3 % de Na.
+dp = pn(e^(V/VT)-1) = 1.27e14 cm-3 = 0.6 % de Nd: inyeccion baja, el modelo vale.
+dn = np(e^(V/VT)-1) = 8.46e12 = 0.003 % de Na.
 16) Qp = tp*Ip = 5e-6*1.6e-3 = 8.0e-9 C
 Qn = tn*In = 1e-6*4e-4 = 4.0e-10 C
-17) EF-Ei (n) = VT ln(Nd/ni) = 0.306 eV
-Ei-EF (p) = VT ln(Na/ni) = 0.376 eV
-18) rho n = 1/(q Nd mun) = 2.27 ohm cm
-rho p = 1/(q Na mup) = 0.425 ohm cm
+17) EF-Ei (n) = VT ln(Nd/ni) = 0.366 eV
+Ei-EF (p) = VT ln(Na/ni) = 0.436 eV
+18) rho n = 1/(q Nd mun) = 0.227 ohm cm
+rho p = 1/(q Na mup) = 0.0425 ohm cm
 Czochralski con P y B: menu 3."""
 
 T[3]="""CZOCHRALSKI DEL DIODO
@@ -62,26 +62,27 @@ Programa: DIODO lo saca al final, o CZ.
 kd = Cs/CL (ec. 1-6). Cs = dopaje del solido; el fundido lleva CL = Cs/kd.
 Vol = 1000 g/2.33 g/cm3 = 429.2 cm3
 FOSFORO para Nd (kd 0.35, 30.97 g/mol):
-1) CL = Nd/kd = 2.04e15/0.35 = 5.83e15 cm-3
-2) N = CL*Vol = 5.83e15*429.2 = 2.50e18 atomos
-3) m = N*30.97/6.022e23 = 1.29e-4 g = 0.129 mg de P
+1) CL = Nd/kd = 2.04e16/0.35 = 5.83e16 cm-3
+2) N = CL*Vol = 5.83e16*429.2 = 2.50e19 atomos
+3) m = N*30.97/6.022e23 = 1.29e-3 g = 1.29 mg de P
 BORO para Na (kd 0.8, 10.81 g/mol):
-1) CL = Na/kd = 3.06e16/0.8 = 3.83e16 cm-3
-2) N = CL*Vol = 3.83e16*429.2 = 1.64e19 atomos
-3) m = N*10.81/6.022e23 = 2.95e-4 g = 0.295 mg de B
-Si piden As (kd 0.3, 74.92 g/mol) para el mismo Nd: m = 3.63e-4 g.
+1) CL = Na/kd = 3.06e17/0.8 = 3.83e17 cm-3
+2) N = CL*Vol = 3.83e17*429.2 = 1.64e20 atomos
+3) m = N*10.81/6.022e23 = 2.95e-3 g = 2.95 mg de B
+Si piden As (kd 0.3, 74.92 g/mol) para el mismo Nd: m = 3.63e-3 g.
 En la practica solo el sustrato sale del lingote; el otro lado se hace despues por difusion o implantacion."""
 
 T[4]="""SI ERA AL REVES
-Con mun 1350 y mup 480, Dp = 12.43 y Dn = 34.97 siempre. V0 = 0.682 V en los cuatro casos.
+Con A = 0.05 cm2, mun 1350 y mup 480: Dp = 12.43 y Dn = 34.97 siempre. V0 = 0.802 V en los cuatro casos.
 Huecos 80, tn 1, tp 5:
-Nd = 2.04e15, Na = 3.06e16, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.682 um, Cj = 76.5 pF, m P = 1.29e-4 g, m B = 2.95e-4 g
+Nd = 2.04e16, Na = 3.06e17, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.234 um, Cj = 2233 pF, m P = 1.29e-3 g, m B = 2.95e-3 g
 Huecos 80, tn 5, tp 1:
-Nd = 4.56e15, Na = 1.37e16, Lp = 35.3 um, Ln = 132 um, W0 = 0.510 um, Cj = 102 pF, m P = 2.88e-4 g, m B = 1.32e-4 g
+Nd = 4.56e16, Na = 1.37e17, Lp = 35.3 um, Ln = 132 um, W0 = 0.175 um, Cj = 2986 pF, m P = 2.88e-3 g, m B = 1.32e-3 g
 Huecos 20, tn 1, tp 5:
-Nd = 8.16e15, Na = 7.65e15, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.475 um, Cj = 110 pF, m P = 5.15e-4 g, m B = 7.37e-5 g
+Nd = 8.16e16, Na = 7.65e16, Lp = 78.8 um, Ln = 59.1 um, W0 = 0.163 um, Cj = 3208 pF, m P = 5.15e-3 g, m B = 7.37e-4 g
 Huecos 20, tn 5, tp 1:
-Nd = 1.83e16, Na = 3.42e15, Lp = 35.3 um, Ln = 132 um, W0 = 0.556 um, Cj = 93.9 pF, m P = 1.15e-3 g, m B = 3.30e-5 g
+Nd = 1.83e17, Na = 3.42e16, Lp = 35.3 um, Ln = 132 um, W0 = 0.191 um, Cj = 2740 pF, m P = 1.15e-2 g, m B = 3.30e-4 g
+El profe dio Na del orden de 1e17 y Nd de 1e16: solo cuadran los dos casos de huecos 80.
 Si el enunciado no lo aclara, escribe cual supusiste y resuelvelo con DIODO."""
 
 T[5]="""DIODO AL DERECHO
@@ -122,7 +123,7 @@ MENU, Run-Matrix. SHIFT MENU, Display, Sci 4.
 -> es la tecla de guardar; luego ALPHA y la letra; EXE. Toda letra se teclea con ALPHA.
 e^x = SHIFT ln. raiz = SHIFT x2. 1e-19 = 1 x10^x (-) 19.
 Usa x y parentesis siempre: Casio multiplica implicito antes que dividir.
-1.6x10^-19 x 0.005 -> K   (qA)
+1.6x10^-19 x 0.05 -> K   (qA)
 SHIFT ln (0.6/0.0259) - 1 -> E
 2x10^-3 / E -> I   (I0)
 0.8 x I -> P   (I0p)
@@ -138,7 +139,7 @@ raiz(F x 1x10^-6) -> G   (Ln)
 0.0259 x ln(M x N / 2.25x10^20) -> V   (V0)
 11.8 x 8.85x10^-14 -> Z   (eps)
 raiz(2 x Z x V / 1.6x10^-19 x (1/M + 1/N)) -> W   (W0)
-Z x 0.005 / W   (Cj)
+Z x 0.05 / W   (Cj)
 N/0.35 x 1000/2.33 x 30.97/6.022x10^23   (g de P)
 M/0.8 x 1000/2.33 x 10.81/6.022x10^23   (g de B)
 Letras con ALPHA: A-F en X,T log ln sin cos tan. G-L en a b/c, F<>D, (, ), coma, ->. M N O en 7 8 9. P Q R S T en 4 5 6 x /. U V W X Y en 1 2 3 + -. Z en 0."""

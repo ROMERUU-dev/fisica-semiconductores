@@ -66,7 +66,7 @@ def czo(N,kd,pa,kg):
 
 def inverso():
   print('Diseno inverso')
-  A=num('A cm2 (0.005)? ',0.005)
+  A=num('A cm2 (0.05)? ',0.05)
   I=num('I A (2e-3)? ',2e-3)
   V=num('V V (0.6)? ',0.6)
   fp=num('% huecos (80)? ',80)/100
@@ -139,7 +139,7 @@ def directo():
   print('Al derecho')
   Na=num('Na cm-3? ')
   Nd=num('Nd cm-3? ')
-  A=num('A cm2 (0.005)? ',0.005)
+  A=num('A cm2 (0.05)? ',0.05)
   V=num('V V (0.6)? ',0.6)
   tn=num('tn s (1e-6)? ',1e-6)
   tp=num('tp s (5e-6)? ',5e-6)
